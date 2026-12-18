@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { frTypo } from "@/lib/typo";
+import PageHero from "@/components/PageHero";
+import RdvBand from "@/components/RdvBand";
+import SectionTitle from "@/components/SectionTitle";
 import { notFound } from "next/navigation";
 import { articles } from "../articles-data";
 
@@ -120,166 +124,58 @@ export default async function ArticlePage({
         }}
       />
 
-      {/* Hero compact */}
-      <section className="relative flex h-72 items-end sm:h-96">
-        <Image
-          src={article.image}
-          alt={article.imageAlt}
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
-        <div className="relative mx-auto w-full max-w-7xl px-6 pb-10 lg:px-8">
-          <time
-            className="text-xs font-medium uppercase tracking-wider text-primary-light"
-            dateTime={article.dateISO}
-          >
-            {article.date}
-          </time>
-          <h1 className="mt-2 max-w-3xl text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
-            {article.title}
-          </h1>
-        </div>
-      </section>
+      <PageHero
+        title={frTypo(article.title)}
+        intro={<time dateTime={article.dateISO}>{article.date}</time>}
+        crumbs={[{ label: "Accueil", href: "/" }, { label: "Blog", href: "/blog" }, { label: article.title }]}
+        image={{ src: article.image, alt: article.imageAlt }}
+      />
 
-      {/* Breadcrumb */}
-      <nav
-        className="border-b border-gray-100 bg-white"
-        aria-label="Fil d'Ariane"
-      >
-        <div className="mx-auto max-w-7xl px-6 py-3 lg:px-8">
-          <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
-            <li>
-              <Link href="/" className="hover:text-primary transition-colors">
-                Accueil
-              </Link>
-            </li>
-            <li>
-              <span className="mx-1">&gt;</span>
-            </li>
-            <li>
-              <Link
-                href="/blog"
-                className="hover:text-primary transition-colors"
-              >
-                Blog
-              </Link>
-            </li>
-            <li>
-              <span className="mx-1">&gt;</span>
-            </li>
-            <li className="truncate text-foreground font-medium">
-              {article.title}
-            </li>
-          </ol>
-        </div>
-      </nav>
-
-      {/* Article content */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-6 lg:px-8">
+      <section>
+        <div className="mx-auto max-w-3xl px-6 py-14 sm:py-20">
           <article
-            className="article-content text-foreground leading-relaxed [&>p]:mt-4 [&>p]:text-muted-foreground [&>h2]:text-xl [&>h2]:font-bold [&>h2]:text-foreground [&>h2]:mt-8 [&>h2]:mb-4 [&>a]:text-primary [&>a]:hover:underline [&>p>a]:text-primary [&>p>a:hover]:underline [&>p>strong]:text-foreground"
+            className="article-content text-[1.0625rem] leading-[1.75] text-foreground [&_a]:font-semibold [&_a]:text-primary-dark [&_a]:underline [&_a]:underline-offset-4 [&>h2]:mt-11 [&>h2]:mb-3 [&>h2]:text-2xl [&>h2]:font-semibold [&>h2]:leading-snug [&>h2]:tracking-tight [&>h2]:text-ink [&>p]:mt-4 [&_strong]:text-ink"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
         </div>
       </section>
 
-      {/* CTA Doctolib */}
-      <section className="bg-muted py-16">
-        <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-            Besoin d&apos;un conseil personnalisé ?
-          </h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed">
-            Notre équipe d&apos;opticiens diplômés vous accueille du lundi au
-            samedi dans notre magasin à Metz. Prenez rendez-vous pour un examen
-            de vue ou un essayage personnalisé.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <a
-              href="https://www.doctolib.fr/opticien-lunetier/metz/optique-queuleu-metz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center rounded-sm bg-primary px-8 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary-light"
-            >
-              Prendre rendez-vous
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex items-center rounded-sm border-2 border-foreground/20 px-8 py-3 text-sm font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary"
-            >
-              Nous contacter
-            </Link>
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-7xl px-6 py-14 sm:py-20 lg:px-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+            <SectionTitle>Articles récents</SectionTitle>
+            <Link href="/blog" className="link">Tous les articles</Link>
           </div>
-        </div>
-      </section>
-
-      {/* Articles récents */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <h2 className="text-2xl font-bold uppercase tracking-[0.1em] text-primary sm:text-3xl">
-            Articles récents
-          </h2>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-9 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {recentArticles.map((recent) => (
-              <Link
-                key={recent.slug}
-                href={`/blog/${recent.slug}`}
-                className="group"
-              >
-                <article className="h-full overflow-hidden rounded-2xl border border-gray-100 bg-white transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:border-primary/20">
-                  <div className="relative aspect-[16/10] overflow-hidden">
+              <li key={recent.slug}>
+                <Link href={`/blog/${recent.slug}`} className="group block">
+                  <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-muted">
                     <Image
                       src={recent.image}
                       alt={recent.imageAlt}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover"
                     />
                   </div>
-                  <div className="p-6">
-                    <time
-                      className="text-xs font-medium uppercase tracking-wider text-primary"
-                      dateTime={recent.dateISO}
-                    >
-                      {recent.date}
-                    </time>
-                    <h3 className="mt-2 text-lg font-semibold leading-snug text-foreground group-hover:text-primary transition-colors duration-300">
-                      {recent.title}
-                    </h3>
-                    <span className="mt-3 inline-flex items-center text-sm font-medium text-primary">
-                      Lire l&apos;article
-                      <svg
-                        className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
-                    </span>
-                  </div>
-                </article>
-              </Link>
+                  <time className="mt-4 block text-sm text-muted-foreground" dateTime={recent.dateISO}>{recent.date}</time>
+                  <h3 className="mt-1 text-lg font-semibold leading-snug text-ink underline-offset-4 group-hover:underline">
+                    {frTypo(recent.title)}
+                  </h3>
+                </Link>
+              </li>
             ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Link
-              href="/blog"
-              className="inline-flex items-center rounded-sm border-2 border-primary px-8 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-white"
-            >
-              Voir tous les articles
-            </Link>
-          </div>
+          </ul>
         </div>
       </section>
+
+      <RdvBand title="Un conseil, un essayage&nbsp;?">
+        <p>
+          Notre équipe d&apos;opticiens diplômés vous accueille du lundi au
+          samedi. Vous pouvez aussi <Link href="/contact">nous écrire</Link>.
+        </p>
+      </RdvBand>
     </>
   );
 }

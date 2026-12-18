@@ -67,31 +67,16 @@ export default function ContactForm({ brand }: { brand?: string }) {
 
   if (isSubmitted) {
     return (
-      <div className="py-8 text-center">
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-          <svg
-            className="h-8 w-8 text-green-600"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M5 13l4 4L19 7"
-            />
-          </svg>
-        </div>
-        <h3 className="mb-4 text-2xl font-bold text-foreground">
-          Message envoyé !
+      <div className="py-8">
+        <h3 className="mb-4 text-2xl font-semibold text-foreground">
+          Message envoyé&nbsp;!
         </h3>
         <p className="text-muted-foreground">
           Merci pour votre message. Nous vous recontacterons dans les plus brefs
           délais.
         </p>
         <p className="mt-4 text-sm text-muted-foreground">
-          Besoin urgent ?{" "}
+          Besoin urgent&nbsp;?{" "}
           <a
             href="tel:+33387373036"
             className="font-semibold text-primary hover:underline"
@@ -107,7 +92,7 @@ export default function ContactForm({ brand }: { brand?: string }) {
     <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
       {error && (
         <p
-          className="rounded-lg bg-red-50 p-4 text-sm font-medium text-red-700"
+          className="rounded-sm bg-red-50 p-4 text-sm font-medium text-red-700"
           role="alert"
         >
           {error}
@@ -129,7 +114,7 @@ export default function ContactForm({ brand }: { brand?: string }) {
             required
             value={formData.name}
             onChange={handleChange}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm sm:px-4 sm:py-3 text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+            className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-3 py-2.5 text-base sm:px-4 sm:py-3 text-foreground focus:border-primary"
           />
         </div>
         <div>
@@ -146,7 +131,7 @@ export default function ContactForm({ brand }: { brand?: string }) {
             required
             value={formData.phone}
             onChange={handleChange}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm sm:px-4 sm:py-3 text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+            className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-3 py-2.5 text-base sm:px-4 sm:py-3 text-foreground focus:border-primary"
           />
         </div>
       </div>
@@ -165,7 +150,7 @@ export default function ContactForm({ brand }: { brand?: string }) {
           required
           value={formData.email}
           onChange={handleChange}
-          className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm sm:px-4 sm:py-3 text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-3 py-2.5 text-base sm:px-4 sm:py-3 text-foreground focus:border-primary"
         />
       </div>
 
@@ -183,7 +168,7 @@ export default function ContactForm({ brand }: { brand?: string }) {
           required
           value={formData.message}
           onChange={handleChange}
-          className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm sm:px-4 sm:py-3 text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-3 py-2.5 text-base sm:px-4 sm:py-3 text-foreground focus:border-primary"
         />
       </div>
 
@@ -208,7 +193,7 @@ export default function ContactForm({ brand }: { brand?: string }) {
       <button
         type="submit"
         disabled={isLoading}
-        className="rounded-sm bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:opacity-50"
+        className="btn btn-primary"
       >
         {isLoading ? "Envoi en cours..." : "Envoyer"}
       </button>

@@ -26,8 +26,8 @@ export default function BrandGallery({
 
   return (
     <section className="bg-muted py-14 sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <h2 className="heading-2">
           La collection {brandName}
         </h2>
         <div
@@ -39,8 +39,8 @@ export default function BrandGallery({
               key={image.src}
               className={
                 isSpotlight
-                  ? "mx-auto max-w-3xl overflow-hidden rounded-2xl bg-white"
-                  : "overflow-hidden rounded-2xl bg-white"
+                  ? "mx-auto max-w-3xl overflow-hidden rounded-sm bg-white"
+                  : "overflow-hidden rounded-sm bg-white"
               }
             >
               <div
@@ -55,12 +55,12 @@ export default function BrandGallery({
                   alt={image.alt}
                   fill
                   sizes={sizes}
-                  className="object-cover transition-transform duration-500 hover:scale-[1.03]"
+                  className="object-cover"
                   loading="lazy"
                 />
               </div>
               {image.caption && (
-                <figcaption className="px-4 py-3 text-xs text-muted-foreground">
+                <figcaption className="px-4 py-3 text-sm text-muted-foreground">
                   {image.caption}
                 </figcaption>
               )}

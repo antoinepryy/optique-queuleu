@@ -5,7 +5,7 @@ import { INSTAGRAM_URL, FACEBOOK_URL, GOOGLE_MAPS_DIRECTIONS_URL } from "@/lib/s
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-gray-200">
+    <footer className="border-t border-line bg-white">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Col 1: Logo + phone + social */}
@@ -18,17 +18,17 @@ export default function Footer() {
                 height={36}
                 className="h-9 w-auto"
               />
-              <span className="text-lg font-bold uppercase tracking-wide text-primary">
+              <span className="text-lg font-semibold text-ink">
                 Optique Queuleu
               </span>
             </Link>
             <a
               href="tel:+33387373036"
-              className="mt-4 block text-lg font-semibold text-primary hover:text-primary-light"
+              className="mt-4 block text-lg font-semibold text-primary hover:text-primary-dark"
             >
               03 87 37 30 36
             </a>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-accent">
+            <p className="mt-5 text-sm font-semibold text-ink">
               Nous suivre
             </p>
             <div className="mt-2 flex items-center gap-3">
@@ -36,7 +36,7 @@ export default function Footer() {
                 href={FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primary-light"
+                className="flex h-10 w-10 items-center justify-center rounded-sm bg-ink text-white transition-colors hover:bg-primary-dark"
                 aria-label="Facebook"
               >
                 <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
@@ -47,7 +47,7 @@ export default function Footer() {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primary-light"
+                className="flex h-10 w-10 items-center justify-center rounded-sm bg-ink text-white transition-colors hover:bg-primary-dark"
                 aria-label="Instagram"
               >
                 <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
@@ -59,7 +59,7 @@ export default function Footer() {
 
           {/* Col 2: Adresse + Services */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-accent">
+            <h3 className="text-sm font-semibold text-ink">
               Adresse
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-foreground">
@@ -75,11 +75,11 @@ export default function Footer() {
             >
               Itinéraire
             </a>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-primary">
-              Parking gratuit
+            <p className="mt-3 text-sm text-foreground">
+              Parking privé gratuit
             </p>
 
-            <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-accent">
+            <h3 className="mt-6 text-sm font-semibold text-ink">
               Services
             </h3>
             <ul className="mt-3 space-y-2">
@@ -104,21 +104,21 @@ export default function Footer() {
 
           {/* Col 3: Horaires */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-accent">
+            <h3 className="text-sm font-semibold text-ink">
               Horaires
             </h3>
-            <ul className="mt-4 space-y-2 text-sm text-primary">
+            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li className="flex justify-between gap-4">
                 <span className="text-foreground">Lundi</span>
-                <span>14h00 - 19h00</span>
+                <span>14h-19h</span>
               </li>
               <li className="flex justify-between gap-4">
-                <span className="text-foreground">Mardi - Vendredi</span>
-                <span>9h00 - 12h00 / 14h00 - 19h00</span>
+                <span className="text-foreground">Mardi à vendredi</span>
+                <span className="text-right">9h-12h, 14h-19h</span>
               </li>
               <li className="flex justify-between gap-4">
                 <span className="text-foreground">Samedi</span>
-                <span>9h00 - 12h00 / 14h00 - 18h00</span>
+                <span className="text-right">9h-12h, 14h-18h</span>
               </li>
               <li className="flex justify-between gap-4">
                 <span className="text-foreground">Dimanche</span>
@@ -129,7 +129,7 @@ export default function Footer() {
 
           {/* Col 4: Google Maps */}
           <div>
-            <div className="h-full min-h-[200px] overflow-hidden rounded-xl">
+            <div className="h-full min-h-[200px] overflow-hidden rounded-sm">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2606.5!2d6.1977!3d49.0953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4794dc1b16aa5555%3A0x0!2s28+Rue+de+Queuleu%2C+57070+Metz!5e0!3m2!1sfr!2sfr!4v1700000000000"
                 width="100%"
@@ -145,7 +145,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright bar */}
-        <div className="mt-10 border-t border-gray-200 pt-6 text-center text-xs text-muted-foreground">
+        <div className="mt-10 border-t border-line pt-6 text-center text-xs text-muted-foreground">
           <p>
             &copy; {new Date().getFullYear()} Optique Queuleu |{" "}
             <Link

@@ -8,7 +8,7 @@ export default function Error({
 }) {
   return (
     <main className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-      <h1 className="text-4xl font-bold text-foreground">
+      <h1 className="heading-2">
         Une erreur est survenue
       </h1>
       <p className="mt-3 max-w-md text-muted-foreground">
@@ -17,7 +17,7 @@ export default function Error({
       </p>
       <button
         onClick={() => reset()}
-        className="mt-8 inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+        className="btn btn-primary mt-8"
       >
         Réessayer
       </button>

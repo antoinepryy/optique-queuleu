@@ -2,31 +2,40 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #333333;
-  --primary: #0A7EA4;
-  --primary-light: #1590B8;
-  --accent: #B5975E;
-  --accent-light: #c4a265;
-  --muted: #f5f5f5;
-  --muted-foreground: #6b7280;
+  --foreground: #16283a;
+  --ink: #0b1d2c;
+  --primary: #0a7ea4;
+  --primary-dark: #07647f;
+  --accent: #b5975e;
+  --muted: #eef2f5;
+  --muted-foreground: #4a5b69;
+  --line: #d3dce3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
   --color-primary: var(--primary);
-  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
   --color-accent: var(--accent);
-  --color-accent-light: var(--accent-light);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --font-sans: var(--font-montserrat);
+  --color-line: var(--line);
+  /* next/font pose --font-montserrat sur <html> (layout.tsx). Elle doit rester
+     sur <html> : posée sur <body>, la police ne se résout pas et tout le site
+     retombe sur la police système. */
+  --font-sans: var(--font-montserrat), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   overflow-x: clip;
   --promo-banner-height: 0px;
   --promo-strip-height: 0px;
@@ -40,147 +49,116 @@ body {
   }
 }
 
-html {
-  scroll-behavior: smooth;
-  overflow-x: clip;
+::selection {
+  background: var(--primary);
+  color: #fff;
 }
 
-/* ── Scroll-reveal animations ──
-   Le masquage initial est conditionné à la classe `js` que le script inline
-   du layout pose sur <html>. Sans JavaScript — désactivé, script bloqué ou
-   erreur d'exécution — aucune règle ne s'applique et le contenu reste
-   visible. Une animation est un bonus : si elle ne peut pas jouer, on doit
-   retomber sur du contenu fixe, jamais sur une page vide. */
-
-html.js .reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
-html.js .reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+.bg-ink :focus-visible {
+  outline-color: #fff;
 }
 
-html.js .reveal-left {
-  opacity: 0;
-  transform: translateX(-60px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html.js .reveal-left.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-html.js .reveal-right {
-  opacity: 0;
-  transform: translateX(60px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html.js .reveal-right.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-html.js .reveal-scale {
-  opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html.js .reveal-scale.visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Stagger children */
-html.js .stagger-children > * {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html.js .stagger-children.visible > *:nth-child(1) { transition-delay: 0ms; }
-html.js .stagger-children.visible > *:nth-child(2) { transition-delay: 80ms; }
-html.js .stagger-children.visible > *:nth-child(3) { transition-delay: 160ms; }
-html.js .stagger-children.visible > *:nth-child(4) { transition-delay: 240ms; }
-html.js .stagger-children.visible > *:nth-child(5) { transition-delay: 320ms; }
-html.js .stagger-children.visible > *:nth-child(6) { transition-delay: 400ms; }
-html.js .stagger-children.visible > *:nth-child(7) { transition-delay: 480ms; }
-html.js .stagger-children.visible > *:nth-child(8) { transition-delay: 560ms; }
-html.js .stagger-children.visible > *:nth-child(9) { transition-delay: 640ms; }
-
-html.js .stagger-children.visible > * {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ── Hero animations ── */
-
-@keyframes hero-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(50px);
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  p {
+    text-wrap: pretty;
+  }
+  input,
+  textarea {
+    caret-color: var(--primary);
   }
 }
 
-@keyframes hero-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@layer components {
+  .heading-2 {
+    font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+  }
+
+  .link {
+    color: var(--primary-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+  .btn-outline {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .btn-outline:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-light {
+    background: #fff;
+    color: var(--ink);
+  }
+  .btn-light:hover {
+    background: var(--muted);
+  }
+  .btn-ghost {
+    border-color: rgb(255 255 255 / 0.5);
+    color: #fff;
+  }
+  .btn-ghost:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.1);
+  }
 }
 
-@keyframes hero-zoom {
-  from { transform: scale(1.15); }
-  to { transform: scale(1); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.animate-hero-title {
-  animation: hero-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
-}
-
-.animate-hero-subtitle {
-  animation: hero-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
-}
-
-.animate-hero-cta {
-  animation: hero-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
-}
-
-.animate-hero-scroll {
-  animation: hero-fade-in 1s 2s both, float 2.5s ease-in-out 3s infinite;
-}
-
-.animate-hero-bg {
-  animation: hero-zoom 8s ease-out both;
-}
-
-/* ── Promo banner slide-up ── */
+/* ── Bandeaux promo ── */
 
 @keyframes slide-up {
   from {
     transform: translateY(100%);
-    opacity: 0;
   }
-  to {
-    transform: translateY(0);
-    opacity: 1;
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
   }
 }
 
@@ -188,213 +166,18 @@ html.js .stagger-children.visible > * {
   animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) 1.5s both;
 }
 
-@keyframes slide-down {
-  from {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
 .animate-slide-down {
   animation: slide-down 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* ── Loader animations ── */
-
-@keyframes loader-logo {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes loader-text {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes loader-bar-in {
-  from {
-    opacity: 0;
-    width: 0;
-  }
-  to {
-    opacity: 1;
-    width: 4rem;
-  }
-}
-
-@keyframes loader-progress {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-.animate-loader-logo {
-  animation: loader-logo 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-loader-text {
-  animation: loader-text 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
-}
-
-.animate-loader-bar {
-  animation: loader-bar-in 0.4s ease-out 0.7s both;
-}
-
-.animate-loader-progress {
-  animation: loader-progress 1s ease-in-out 0.9s infinite;
-}
-
-/* ── 3D card effects ── */
-
-.card-3d {
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  transform-style: preserve-3d;
-}
-
-.card-3d:hover {
-  transform: translateY(-8px) rotateX(2deg);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15),
-    0 12px 24px -8px rgba(10, 126, 164, 0.08);
-}
-
-/* ── Glass morphism ── */
-
-.glass {
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-/* ── Image hover lift ── */
-
-.img-lift {
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.img-lift:hover {
-  transform: translateY(-6px) scale(1.02);
-  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.25);
-}
-
-/* ── Gradient text ── */
-
-.text-gradient {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── Layered shadow ── */
-
-.shadow-layered {
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.04),
-    0 4px 8px rgba(0, 0, 0, 0.04),
-    0 16px 32px rgba(0, 0, 0, 0.06),
-    0 32px 64px rgba(0, 0, 0, 0.04);
-}
-
-.shadow-layered-hover {
-  transition: box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.shadow-layered-hover:hover {
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.04),
-    0 8px 16px rgba(0, 0, 0, 0.06),
-    0 24px 48px rgba(0, 0, 0, 0.08),
-    0 48px 80px rgba(0, 0, 0, 0.06);
-  transform: translateY(-4px);
-}
-
-/* ── Mouvement réduit ──
-   Respecte la préférence système « Réduire les animations » (macOS, iOS,
-   Windows, Android), activée notamment pour des troubles vestibulaires ou
-   des migraines déclenchées par le mouvement.
-
-   Ce bloc doit rester en fin de fichier : il neutralise des règles plus
-   spécifiques (`html.js .reveal`), d'où les `!important`. */
-
+/* Préférence système « Réduire les animations ». `animate-spin` (chargement en
+   cours) est volontairement conservé : il porte une information. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  /* Les blocs révélés au défilement s'affichent d'emblée, sans transition. */
-  html.js .reveal,
-  html.js .reveal-left,
-  html.js .reveal-right,
-  html.js .reveal-scale,
-  html.js .stagger-children > * {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  html.js .stagger-children.visible > * {
-    transition-delay: 0ms !important;
-  }
-
-  /* Animations d'entrée : on affiche l'état final immédiatement. */
-  .animate-hero-title,
-  .animate-hero-subtitle,
-  .animate-hero-cta,
-  .animate-hero-bg,
   .animate-slide-up,
   .animate-slide-down {
-    animation: none !important;
-    opacity: 1;
-    transform: none;
-  }
-
-  /* La flèche de défilement flottait en boucle : le mouvement perpétuel est
-     précisément ce que cette préférence vise. On la garde visible, fixe. */
-  .animate-hero-scroll,
-  /* `animate-bounce` est un utilitaire Tailwind, donc absent des classes
-     maison ci-dessus : la flèche « Explorer » de /marques rebondissait
-     encore malgré la préférence. */
-  .animate-bounce {
-    animation: none !important;
-    opacity: 1;
-    transform: none;
-  }
-
-  /* `animate-spin` du loader n'est volontairement PAS neutralisé : une
-     rotation qui signale un chargement en cours porte une information, et
-     les recommandations d'accessibilité admettent le mouvement essentiel.
-     Même arbitrage que pour la barre de progression du loader. */
-
-  /* Les effets de survol perdent leur déplacement, gardent leur retour
-     visuel via l'ombre et la couleur. */
-  .shadow-layered-hover {
-    transition: box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  }
-
-  .shadow-layered-hover:hover {
-    transform: none;
+    animation: none;
   }
 }

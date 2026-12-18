@@ -1,20 +1,10 @@
-interface SectionTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
-  children: React.ReactNode;
-  color?: "primary" | "accent";
-}
-
 export default function SectionTitle({
   children,
-  color = "primary",
+  className = "",
   ...props
-}: SectionTitleProps) {
+}: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h2
-      className={`text-3xl font-bold uppercase tracking-[0.15em] sm:text-4xl ${
-        color === "accent" ? "text-accent" : "text-primary"
-      }`}
-      {...props}
-    >
+    <h2 className={`heading-2 ${className}`} {...props}>
       {children}
     </h2>
   );

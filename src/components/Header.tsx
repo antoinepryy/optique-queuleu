@@ -78,9 +78,7 @@ function ChevronIcon({ open, className }: { open: boolean; className: string }) 
 
 export default function Header() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   // Un seul sous-menu ouvert à la fois (desktop), et un seul dépliant (mobile).
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpenGroup, setMobileOpenGroup] = useState<string | null>(null);
@@ -88,16 +86,8 @@ export default function Header() {
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  const transparent = isHome && !scrolled;
   const isActive = (href: string) => isPageLink(href) && pathname === href;
   const isGroupActive = (group: NavGroup) => group.children.some((c) => isActive(c.href));
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // Clic ou tap en dehors du menu desktop : on referme le sous-menu ouvert.
   useEffect(() => {
@@ -160,27 +150,19 @@ export default function Header() {
   };
 
   const topLevelClass = (active: boolean) =>
-    `text-sm uppercase tracking-wide transition-colors ${
-      active
-        ? transparent
-          ? "font-semibold text-white"
-          : "font-semibold text-primary"
-        : transparent
-          ? "font-medium text-white/80 hover:text-white"
-          : "font-medium text-foreground/80 hover:text-primary"
+    `text-[0.9375rem] font-medium underline-offset-8 transition-colors hover:text-primary-dark ${
+      active ? "text-primary-dark underline decoration-2" : "text-ink"
     }`;
 
   const mobileTopLevelClass = (active: boolean) =>
-    `text-sm uppercase tracking-wide ${
-      active ? "font-semibold text-primary" : "font-medium text-foreground/80"
+    `text-base ${
+      active ? "font-semibold text-primary-dark" : "font-medium text-ink"
     }`;
 
   return (
     <header
       style={{ top: "var(--promo-strip-height, 0px)" }}
-      className={`fixed z-50 w-full transition-all duration-300 ${
-        transparent ? "bg-transparent" : "bg-white shadow-sm"
-      }`}
+      className="fixed z-50 w-full border-b border-line bg-white"
     >
       <nav
         aria-label="Navigation principale"
@@ -192,20 +174,7 @@ export default function Header() {
             alt="Optique Queuleu"
             width={73}
             height={44}
-            className={`h-11 w-auto transition-opacity duration-300 ${
-              transparent ? "opacity-0" : "opacity-100"
-            }`}
-          />
-          {/* Variante à texte blanc pour la photo de l'accueil. Les deux images
-              restent chargées : le passage de l'une à l'autre ne clignote pas. */}
-          <Image
-            src="/images/logo/optique-queuleu-clair.svg"
-            alt=""
-            width={73}
-            height={44}
-            className={`absolute inset-0 h-11 w-auto transition-opacity duration-300 ${
-              transparent ? "opacity-100" : "opacity-0"
-            }`}
+            className="h-11 w-auto"
           />
         </Link>
 
@@ -253,7 +222,7 @@ export default function Header() {
                 {/* Fermé = invisible : ses liens sortent de l'ordre de tabulation. */}
                 <div
                   id={panelId}
-                  className={`absolute left-1/2 top-full z-50 mt-2 w-60 -translate-x-1/2 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-lg transition-all duration-200 ${
+                  className={`absolute left-1/2 top-full z-50 mt-2 w-60 -translate-x-1/2 overflow-hidden rounded-sm border border-line bg-white shadow-[0_8px_24px_rgb(11_29_44/0.12)] transition-all duration-200 ${
                     open
                       ? "visible translate-y-0 opacity-100"
                       : "invisible -translate-y-1 opacity-0"
@@ -303,30 +272,16 @@ export default function Header() {
             href={DOCTOLIB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex shrink-0 items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+            className="btn btn-primary min-h-11 shrink-0 px-5 py-2"
           >
-            <svg
-              aria-hidden="true"
-              className="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={1.5}
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-            Prendre RDV
+            Prendre rendez-vous
           </a>
         </div>
 
         {/* Mobile menu button */}
         <button
           type="button"
-          className="lg:hidden"
+          className="-mr-2 p-2 lg:hidden"
           onClick={() => (mobileMenuOpen ? closeMobileMenu() : setMobileMenuOpen(true))}
           aria-label="Menu"
           aria-expanded={mobileMenuOpen}
@@ -334,7 +289,7 @@ export default function Header() {
         >
           <svg
             aria-hidden="true"
-            className={`h-6 w-6 ${transparent ? "text-white" : "text-foreground"}`}
+            className="h-6 w-6 text-ink"
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth={1.5}
@@ -360,7 +315,7 @@ export default function Header() {
           mobileMenuOpen
             ? "visible max-h-[calc(100dvh-4.25rem)] overflow-y-auto opacity-100"
             : "invisible max-h-0 overflow-hidden opacity-0"
-        } border-t border-gray-100 bg-white px-6 lg:hidden`}
+        } border-t border-line bg-white px-6 lg:hidden`}
       >
         <ul className="py-4">
           {mainNavigation.map((entry) => {
@@ -436,10 +391,10 @@ export default function Header() {
               href={DOCTOLIB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 block rounded-sm bg-primary px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+              className="btn btn-primary mt-3 w-full"
               onClick={closeMobileMenu}
             >
-              Prendre RDV
+              Prendre rendez-vous
             </a>
           </li>
         </ul>

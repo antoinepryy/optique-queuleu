@@ -26,28 +26,14 @@ export default function BookingCta() {
       />
       <div
         style={{ bottom: "var(--promo-banner-height, 0px)" }}
-        className="fixed inset-x-0 z-40 flex h-14 items-center border-t border-white/10 bg-[#0b1d2c] px-4 lg:hidden"
+        className="fixed inset-x-0 z-40 flex h-14 items-center bg-ink px-4 lg:hidden"
       >
         <a
           href={DOCTOLIB_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <svg
-            aria-hidden="true"
-            className="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
           Prendre rendez-vous
         </a>
       </div>

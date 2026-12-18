@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -39,7 +38,7 @@ export default function PromoBanner() {
 
   return (
     <div ref={ref} className="fixed bottom-0 left-0 z-40 hidden w-full animate-slide-up lg:block">
-      <div className="relative bg-gradient-to-r from-[#0b1d2c] via-[#0e2a3d] to-[#0b1d2c] shadow-[0_-4px_30px_rgba(0,0,0,0.25)]">
+      <div className="relative border-t border-white/20 bg-ink">
         <button
           onClick={() => setVisible(false)}
           className="absolute right-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded-full text-white/50 transition-colors hover:bg-white/10 hover:text-white sm:right-3 sm:top-2 sm:h-7 sm:w-7"
@@ -55,16 +54,11 @@ export default function PromoBanner() {
             href="/prescription-48h"
             className="group flex min-w-0 items-center gap-2 transition-opacity hover:opacity-90 sm:gap-3"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/20 sm:h-9 sm:w-9">
-              <svg className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
             <div className="min-w-0">
-              <span className="block truncate text-[11px] font-bold leading-tight text-white sm:text-sm">
+              <span className="block truncate text-[11px] font-semibold leading-tight text-white sm:text-sm">
                 Prescription 48h*
               </span>
-              <span className="mt-0.5 hidden text-xs text-white/60 sm:block">
+              <span className="mt-0.5 hidden text-xs text-white/75 sm:block">
                 Ordonnance lunettes &amp; lentilles via télé-expertise
               </span>
             </div>
@@ -76,20 +70,11 @@ export default function PromoBanner() {
             href="/vision-minute"
             className="group flex min-w-0 items-center gap-2 transition-opacity hover:opacity-90 sm:gap-3"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/20 sm:h-9 sm:w-9">
-              <Image
-                src="/images/marques/oomade.webp"
-                alt="Oomade"
-                width={24}
-                height={24}
-                className="h-4 w-4 object-contain brightness-0 invert sm:h-5 sm:w-5"
-              />
-            </div>
             <div className="min-w-0">
-              <span className="block truncate text-[11px] font-bold leading-tight text-white sm:text-sm">
+              <span className="block truncate text-[11px] font-semibold leading-tight text-white sm:text-sm">
                 Vision Minute
               </span>
-              <span className="mt-0.5 hidden text-xs text-white/60 sm:block">
+              <span className="mt-0.5 hidden text-xs text-white/75 sm:block">
                 Monture reconstituée en 15 min par impression 3D
               </span>
             </div>

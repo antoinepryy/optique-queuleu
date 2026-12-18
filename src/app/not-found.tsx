@@ -2,21 +2,17 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-      <h1 className="text-7xl font-bold text-primary">404</h1>
-      <h2 className="mt-4 text-2xl font-semibold text-foreground">
-        Page non trouvée
-      </h2>
-      <p className="mt-3 max-w-md text-muted-foreground">
-        Désolé, la page que vous recherchez n&apos;existe pas ou a été
-        déplacée.
+    <div className="mx-auto max-w-7xl px-6 pt-40 pb-24 lg:px-8">
+      <h1 className="heading-2">Cette page n&apos;existe pas, ou plus</h1>
+      <p className="mt-4 max-w-[52ch] leading-relaxed text-muted-foreground sm:text-lg">
+        Le lien est peut-être ancien. Vous cherchiez sans doute{" "}
+        <Link href="/marques" className="link">une marque</Link>,{" "}
+        <Link href="/magasin" className="link">le magasin</Link> ou{" "}
+        <Link href="/contact" className="link">comment nous joindre</Link>.
       </p>
-      <Link
-        href="/"
-        className="mt-8 inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
-      >
+      <Link href="/" className="btn btn-primary mt-8">
         Retour à l&apos;accueil
       </Link>
-    </main>
+    </div>
   );
 }

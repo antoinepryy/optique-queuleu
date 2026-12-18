@@ -25,22 +25,19 @@ export default function BrandSpecsTable({ specs }: { specs: BrandSpecs }) {
 
   return (
     <div data-testid="brand-specs" className="mt-12">
-      <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+      <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
         La marque en bref
       </h2>
-      {/* Tuiles autoportantes plutôt que rangées filaires : chaque cellule tient
-          seule, la grille reste équilibrée de 1 à 8 entrées, y compris en nombre
-          impair. Fond blanc + bordure : lisible sur section blanche comme muted. */}
-      <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+      <dl className="mt-4 border-t border-line">
         {rows.map((row) => (
           <div
             key={row.label}
-            className="rounded-xl border border-gray-100 bg-white px-5 py-4 shadow-sm"
+            className="grid gap-x-6 border-b border-line py-3 sm:grid-cols-[13rem_1fr]"
           >
-            <dt className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+            <dt className="text-muted-foreground">
               {row.label}
             </dt>
-            <dd className="mt-1.5 text-base font-semibold text-foreground">
+            <dd className="font-medium text-ink">
               {formatValue(row.value)}
             </dd>
           </div>
