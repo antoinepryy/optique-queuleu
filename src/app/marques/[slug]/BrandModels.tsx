@@ -5,12 +5,12 @@ import type { BrandModel } from "../brands-details";
 export default function BrandModels({ models }: { models: BrandModel[] }) {
   return (
     <section id="modeles" className="mt-12">
-      <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+      <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
         Les modèles emblématiques de la marque
       </h2>
       <ul className="mt-5 grid gap-4 md:grid-cols-3">
         {models.map(({ name, description, image }) => (
-          <li key={name} className="overflow-hidden rounded-sm border border-gray-200 bg-white">
+          <li key={name} className="overflow-hidden rounded-sm border border-line bg-white">
             {image && (
               <div className="relative aspect-2/1">
                 <Image
@@ -33,7 +33,7 @@ export default function BrandModels({ models }: { models: BrandModel[] }) {
       </ul>
       <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
         À essayer en magasin selon disponibilité.{" "}
-        <Link href="/contact" className="font-semibold text-primary underline underline-offset-4">
+        <Link href="/contact" className="link">
           Contactez-nous avant de vous déplacer.
         </Link>
       </p>

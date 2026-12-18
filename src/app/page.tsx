@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import SectionTitle from "@/components/SectionTitle";
-import ScrollReveal from "@/components/ScrollReveal";
 import Testimonials from "@/components/Testimonials";
+import ItineraryButton from "@/components/ItineraryButton";
 import { INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/social";
 import { DOCTOLIB_URL } from "@/components/BookingCta";
 import { VISUCORE_PHOTO } from "@/lib/visuals";
@@ -109,64 +109,38 @@ const univers: { title: string; tagline?: string; href: string; image: string; a
   },
   {
     title: "Enfants & myopie",
+    tagline: "Des montures qu'ils ont envie de porter, et un bilan pour suivre une myopie qui évolue.",
     href: "/enfants-myopie",
     image: "/images/marques/tete-a-lunettes.webp",
     alt: "Enfants portant des lunettes Tête à Lunettes",
   },
 ];
 
-const verriers = [
-  { name: "Essilor", src: "/images/verriers/essilor-logo.webp" },
-  { name: "Seiko", src: "/images/marques/seiko.webp" },
-  { name: "Zeiss", src: "/images/verriers/zeiss.webp" },
-];
-
 const services = [
   {
     title: "Lunettes de vue",
-    description: "Un large choix de montures pour tous les styles et tous les budgets. Nos opticiens vous guident pour trouver la paire idéale.",
-    icon: <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.64 0 8.577 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.64 0-8.577-3.007-9.963-7.178z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>,
+    description: "Des montures pour tous les styles et tous les budgets, et un opticien pour vous aider à choisir.",
+    href: "/marques",
+    link: "Voir les marques",
   },
   {
-    title: "Lunettes de soleil",
-    description: "Protégez vos yeux avec style grâce à notre collection de lunettes de soleil des plus grandes marques.",
-    icon: <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>,
+    title: "Verres",
+    description: "Essilor, Seiko, ZEISS et Novacel, selon votre vue, vos habitudes et vos besoins.",
+    href: "/verres",
+    link: "Comparer les verriers",
   },
   {
     title: "Lentilles de contact",
-    description: "Adaptation et suivi personnalisé pour vos lentilles de contact. Toutes les marques disponibles.",
-    icon: <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M21 7.5l-2.25-1.313M21 7.5v2.25m0-2.25l-2.25 1.313M3 7.5l2.25-1.313M3 7.5l2.25 1.313M3 7.5v2.25m9 3l2.25-1.313M12 12.75l-2.25-1.313M12 12.75V15m0 6.75l2.25-1.313M12 21.75V19.5m0 2.25l-2.25-1.313m0-16.875L12 2.25l2.25 1.313M21 14.25v2.25l-2.25 1.313m-13.5 0L3 16.5v-2.25" /></svg>,
+    description: "Adaptation et suivi au magasin, et pré-commande en ligne pour vos renouvellements.",
+    href: "/lentilles",
+    link: "Pré-commander",
   },
   {
     title: "Examen de vue",
-    description: "Bilan visuel complet réalisé par nos opticiens diplômés avec un équipement de dernière génération.",
-    icon: <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" /></svg>,
+    description: "Un bilan visuel complet, réalisé par nos opticiens diplômés sur rendez-vous.",
+    href: "/bilan-vision-zeiss",
+    link: "Comment il se déroule",
   },
-];
-
-// Galerie Instagram « manuelle » : vrais posts du compte @optique_queuleu,
-// captés le 27/08/2026. Chaque tuile pointe vers son post d'origine (href).
-// Pour rafraîchir : remplacer un visuel dans /public/images/instagram/ et
-// mettre à jour son href avec le lien du nouveau post.
-const socialImages: { src: string; alt: string; href?: string }[] = [
-  {
-    src: "/images/instagram/offre-rentree.webp",
-    alt: "Offre de rentrée : -20% sur toutes les lunettes",
-    href: "https://www.instagram.com/p/Dcf-S7xNvTz/",
-  },
-  {
-    src: "/images/instagram/myopie-solutions.webp",
-    alt: "Sa myopie évolue ? Des solutions existent",
-    href: "https://www.instagram.com/p/Dcf983gth6X/",
-  },
-  {
-    src: "/images/instagram/derniers-rayons-solaires.webp",
-    alt: "Derniers rayons : -30% sur toutes les solaires",
-    href: "https://www.instagram.com/p/DcQkHTAN-kJ/",
-  },
-  // NB : ne garder ici que des offres EN COURS. « Soldes d'été -50% »
-  // (24 juin → 21 juillet) a été retiré car périmé. Ajouter la prochaine
-  // promo quand elle est publiée, et retirer les tuiles à leur date de fin.
 ];
 
 export default function Home() {
@@ -250,596 +224,291 @@ export default function Home() {
         }}
       />
 
-      {/* ═══ Écran 1 : la promesse ═══ */}
-      {/* Compact sur mobile (pas de min-h-screen) : titre, sous-titres et
-          boutons tiennent au-dessus de la barre de rendez-vous (64 px). */}
-      <section
-        data-block="hero"
-        className="relative flex items-center overflow-hidden pt-24 pb-14 sm:pt-32 sm:pb-24 lg:min-h-[80vh]"
-        aria-label="Bannière d'accueil"
-      >
-        <Image
-          src="/images/boutique/magasin.webp"
-          alt="Intérieur de la boutique Optique Queuleu à Metz"
-          fill
-          sizes="100vw"
-          className="animate-hero-bg object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/75" />
-
-        <div className="relative mx-auto max-w-7xl px-5 text-center sm:px-6 lg:px-8">
-          <p className="animate-hero-subtitle text-xs font-semibold uppercase tracking-[0.3em] text-white/80 sm:text-sm">
-            Optique Queuleu
-          </p>
-          <h1 className="animate-hero-title mx-auto mt-4 max-w-4xl text-[2.1rem] font-bold leading-tight text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
+      {/* ═══ Écran 1 : le magasin tel qu'il est, la promesse en dessous ═══ */}
+      <section data-block="hero" className="relative pt-[4.25rem]" aria-label="Bannière d'accueil">
+        <div className="relative h-[34svh] min-h-52 sm:h-[46svh] lg:h-[calc(100svh-4.25rem)] lg:max-h-[50rem] lg:min-h-[34rem]">
+          <Image
+            src="/images/boutique/magasin.webp"
+            alt="Intérieur de la boutique Optique Queuleu à Metz"
+            fill
+            sizes="100vw"
+            className="object-cover object-[50%_60%]"
+            priority
+          />
+        </div>
+        <div className="bg-ink px-6 py-9 text-white sm:py-12 lg:absolute lg:bottom-0 lg:left-0 lg:w-[46rem] lg:py-12 lg:pr-14 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] xl:w-[max(46rem,56vw)]">
+          <h1 className="max-w-[17ch] text-[2rem] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-5xl xl:text-[3.5rem]">
             Votre opticien indépendant, rue de Queuleu à Metz
           </h1>
-          <p className="animate-hero-subtitle mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/90 drop-shadow-md sm:text-xl">
+          <p className="mt-5 max-w-[52ch] leading-relaxed text-white/85 sm:text-lg">
             Romain et son équipe font votre bilan de vue et vous aident à
             choisir parmi de nombreuses marques que l&apos;on ne voit pas
             partout. Parking privé gratuit.
           </p>
-
-          <div className="animate-hero-cta mt-8 flex flex-col items-center gap-3 sm:mt-12 sm:flex-row sm:justify-center sm:gap-5">
-            <a
-              href={DOCTOLIB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full max-w-xs rounded-sm bg-primary px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:scale-105 hover:bg-primary-light hover:shadow-xl sm:w-auto sm:px-10 sm:py-4"
-            >
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href={DOCTOLIB_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               Prendre rendez-vous
             </a>
-            <Link
-              href="/marques"
-              className="glass w-full max-w-xs rounded-sm px-8 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-white/20 sm:w-auto sm:px-10 sm:py-4"
-            >
-              Découvrir nos collections
+            <Link href="/marques" className="btn btn-ghost">
+              Voir les marques
             </Link>
           </div>
         </div>
       </section>
 
       {/* ═══ Bloc 2 : maisons ═══ */}
-      <section data-block="maisons" className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-28" aria-labelledby="maisons-heading">
-        <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-10 sm:gap-16 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <SectionTitle id="maisons-heading">Des lunettes que l&apos;on ne voit pas partout</SectionTitle>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Nous sélectionnons des maisons indépendantes, des créateurs et
-                des fabricants reconnus pour leur design, leur qualité et leur
-                savoir-faire.
-              </p>
-              <Link
-                href="/marques"
-                className="mt-8 inline-flex items-center gap-3 rounded-sm bg-primary px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:scale-105 hover:shadow-xl"
-              >
-                Découvrir nos collections
+      <section data-block="maisons" aria-labelledby="maisons-heading">
+        <div className="mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-8">
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <SectionTitle id="maisons-heading" className="max-w-[16ch]">
+              Des lunettes que l&apos;on ne voit pas partout
+            </SectionTitle>
+            <p className="max-w-[58ch] leading-relaxed text-muted-foreground sm:text-lg">
+              Nous sélectionnons des maisons indépendantes, des créateurs et des
+              fabricants reconnus pour leur design, leur qualité et leur
+              savoir-faire.{" "}
+              <Link href="/marques" className="link">
+                Toutes les marques
               </Link>
-            </ScrollReveal>
-
-            <ScrollReveal className="stagger-children">
-              <ul className="grid grid-cols-2 gap-4 sm:gap-5">
-                {maisons.map((maison) => (
-                  <li key={maison.slug}>
-                    <Link
-                      href={`/marques/${maison.slug}`}
-                      className="card-3d group block overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-layered"
-                    >
-                      <div className="relative aspect-[4/3] overflow-hidden">
-                        <Image
-                          src={maison.image}
-                          alt={`Lunettes ${maison.name}, disponibles chez Optique Queuleu à Metz`}
-                          fill
-                          sizes="(min-width: 1024px) 25vw, 50vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                      </div>
-                      <p className="px-3 py-3 text-center text-xs font-bold uppercase tracking-wider text-foreground sm:text-sm">
-                        {maison.name}
-                      </p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </ScrollReveal>
+            </p>
           </div>
+
+          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-7 lg:mt-14 lg:grid-cols-12 lg:gap-x-6">
+            {maisons.map((maison, i) => (
+              <li key={maison.slug} className={["lg:col-span-5", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2"][i]}>
+                <Link href={`/marques/${maison.slug}`} className="group block">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-muted lg:aspect-auto lg:h-[25rem]">
+                    <Image
+                      src={maison.image}
+                      alt={`Lunettes ${maison.name}, disponibles chez Optique Queuleu à Metz`}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 50vw"
+                      className={`object-cover ${maison.slug === "orgreen" ? "object-[12%_50%]" : ""}`}
+                    />
+                  </div>
+                  <p className="mt-3 font-semibold text-ink underline-offset-4 group-hover:underline">{maison.name}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* ═══ Bloc 3 : Bilan Vision ZEISS ═══ */}
-      <section data-block="bilan-vision" className="relative overflow-hidden bg-[#0b1d2c] py-16 text-white sm:py-20 lg:py-28" aria-labelledby="bilan-heading">
-        <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-primary/15 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-10 sm:gap-16 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <h2 id="bilan-heading" className="text-3xl font-bold uppercase tracking-[0.15em] text-white sm:text-4xl">
-                Une autre façon d&apos;examiner votre vision
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-white/80">
-                Dans notre espace de réfraction, le nouvel équipement ZEISS
-                VISUCORE 500 offre une nouvelle expérience de mesure et de
-                conseil.
-              </p>
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                {bilanBenefices.map((benefice) => (
-                  <li key={benefice} className="flex items-center gap-3 text-base font-semibold">
-                    <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-primary-light" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-                    {benefice}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/bilan-vision-zeiss"
-                className="mt-10 inline-flex items-center gap-3 rounded-sm bg-white px-8 py-3.5 text-sm font-bold text-[#0b1d2c] shadow-xl transition-all duration-300 hover:scale-105"
-              >
-                Découvrir le Bilan Vision ZEISS
-              </Link>
-            </ScrollReveal>
-
-            <ScrollReveal className="reveal-right">
-              <div className="img-lift relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl">
-                <Image
-                  src={VISUCORE_PHOTO.src}
-                  alt={VISUCORE_PHOTO.alt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <p className="mt-2 text-right text-xs text-muted-foreground">
-                {VISUCORE_PHOTO.credit}
-              </p>
-            </ScrollReveal>
+      <section data-block="bilan-vision" className="bg-ink text-white lg:grid lg:grid-cols-2" aria-labelledby="bilan-heading">
+        <figure className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[38rem]">
+          <Image
+            src={VISUCORE_PHOTO.src}
+            alt={VISUCORE_PHOTO.alt}
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-[35%_50%]"
+          />
+          <figcaption className="absolute bottom-0 left-0 bg-ink px-2 py-1 text-xs text-white/80">
+            {VISUCORE_PHOTO.credit}
+          </figcaption>
+        </figure>
+        <div className="px-6 py-14 sm:py-20 lg:flex lg:flex-col lg:justify-center lg:px-16 xl:px-20">
+          <h2 id="bilan-heading" className="heading-2 max-w-[18ch] text-white">
+            Une autre façon d&apos;examiner votre vision
+          </h2>
+          <p className="mt-5 max-w-[52ch] leading-relaxed text-white/85 sm:text-lg">
+            Dans notre espace de réfraction, le nouvel équipement ZEISS VISUCORE
+            500 offre une nouvelle expérience de mesure et de conseil.
+          </p>
+          <ul className="mt-8 max-w-md divide-y divide-white/20 border-y border-white/20">
+            {bilanBenefices.map((benefice) => (
+              <li key={benefice} className="py-3 font-medium">
+                {benefice}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-9">
+            <Link href="/bilan-vision-zeiss" className="btn btn-light">
+              Découvrir le Bilan Vision ZEISS
+            </Link>
           </div>
         </div>
       </section>
 
       {/* ═══ Bloc 4 : un opticien qui prend le temps ═══ */}
-      <section data-block="prendre-le-temps" className="bg-muted py-16 sm:py-20 lg:py-28" aria-labelledby="temps-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-10 sm:gap-16 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left lg:order-2">
-              <SectionTitle id="temps-heading" color="accent">Un opticien qui prend le temps</SectionTitle>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Le choix de vos lunettes tient compte de vos habitudes, de votre
-                travail, de vos écrans, de la conduite, du sport, de votre style
-                et de vos besoins visuels.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal className="reveal-right lg:order-1">
-              <div className="img-lift relative aspect-[4/3] overflow-hidden rounded-3xl shadow-layered">
-                <Image
-                  src="/images/boutique/interieur-3.webp"
-                  alt="Présentoirs de montures dans la boutique Optique Queuleu à Metz"
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </ScrollReveal>
+      <section data-block="prendre-le-temps" aria-labelledby="temps-heading">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:py-24 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-20 lg:px-8">
+          <div>
+            <SectionTitle id="temps-heading">Un opticien qui prend le temps</SectionTitle>
+            <p className="mt-5 max-w-[60ch] leading-relaxed text-muted-foreground sm:text-lg">
+              Le choix de vos lunettes tient compte de vos habitudes, de votre
+              travail, de vos écrans, de la conduite, du sport, de votre style et
+              de vos besoins visuels.
+            </p>
+            <p className="mt-6">
+              <Link href="/notre-approche" className="link">
+                Notre approche, étape par étape
+              </Link>
+            </p>
+          </div>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-sm sm:aspect-[4/3] lg:aspect-[4/5]">
+            <Image
+              src="/images/boutique/interieur-3.webp"
+              alt="Présentoirs de montures dans la boutique Optique Queuleu à Metz"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
 
       {/* ═══ Bloc 5 : les univers ═══ */}
-      <section data-block="univers" className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-28" aria-labelledby="univers-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center">
-              <SectionTitle id="univers-heading">Les univers Optique Queuleu</SectionTitle>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal className="stagger-children">
-            <ul className="mt-12 grid grid-cols-2 gap-4 sm:mt-16 lg:grid-cols-5 lg:gap-5">
-              {univers.map((u, i) => (
-                <li key={u.title} className={i === univers.length - 1 ? "col-span-2 lg:col-span-1" : undefined}>
-                  <Link
-                    href={u.href}
-                    className={`img-lift group relative flex h-full flex-col justify-end overflow-hidden rounded-2xl shadow-layered ${
-                      i === univers.length - 1 ? "aspect-[16/9] lg:aspect-[3/4]" : "aspect-[3/4]"
-                    }`}
-                  >
-                    <Image
-                      src={u.image}
-                      alt={u.alt}
-                      fill
-                      sizes="(min-width: 1024px) 20vw, 50vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-                    <div className="relative p-4 text-white sm:p-5">
-                      <h3 className="text-sm font-bold uppercase tracking-wide sm:text-base">{u.title}</h3>
-                      {u.tagline && (
-                        <p className="mt-1.5 text-xs leading-snug text-white/85 sm:text-sm">{u.tagline}</p>
-                      )}
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </ScrollReveal>
+      <section data-block="univers" aria-labelledby="univers-heading">
+        <div className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24 lg:px-8">
+          <SectionTitle id="univers-heading">Les univers Optique Queuleu</SectionTitle>
+          <ul className="mt-8 border-t border-line lg:mt-10">
+            {univers.map((u) => (
+              <li key={u.title} className="border-b border-line">
+                <Link
+                  href={u.href}
+                  className="group grid grid-cols-[6.5rem_1fr] items-center gap-5 py-4 sm:grid-cols-[12rem_1fr] sm:gap-8 lg:grid-cols-[15rem_5fr_6fr] lg:gap-12"
+                >
+                  <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-muted">
+                    <Image src={u.image} alt={u.alt} fill sizes="(min-width: 1024px) 15rem, 12rem" className="object-cover" />
+                  </div>
+                  <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink underline-offset-[6px] group-hover:underline sm:text-2xl">
+                    {u.title}
+                  </h3>
+                  {u.tagline && (
+                    <p className="col-start-2 -mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base lg:col-start-3 lg:mt-0">
+                      {u.tagline}
+                    </p>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* ═══ Bloc 6 : avis ═══ */}
       <Testimonials dataBlock="avis" />
 
-      {/* ═══ Services pratiques (après les éléments différenciants) ═══ */}
-      {/* ═══ Verres ═══ */}
-      <section data-block="verres" className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-28" aria-labelledby="verres-heading">
-        <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-accent/5 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-10 sm:gap-16 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <SectionTitle id="verres-heading">Verres</SectionTitle>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Chez Optique Queuleu, nous avons sélectionné pour vous les
-                meilleurs fournisseurs de verres optiques pour la qualité de
-                leurs produits, leur engagement et leurs valeurs communes aux
-                nôtres pour vous proposer la solution la mieux adaptée à votre
-                vue, à vos habitudes et à vos besoins.
-              </p>
-              <Link
-                href="/verres"
-                className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all hover:gap-4"
-              >
-                En savoir plus
-                <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-              </Link>
-            </ScrollReveal>
-
-            <ScrollReveal className="reveal-right">
-              <div className="grid grid-cols-3 gap-6">
-                {verriers.map((v) => (
-                  <div key={v.name} className="card-3d flex flex-col items-center rounded-2xl bg-white p-8 shadow-layered">
-                    <Image
-                      src={v.src}
-                      alt={`Logo ${v.name} - Verres optiques de qualité disponibles chez Optique Queuleu Metz`}
-                      width={120}
-                      height={60}
-                      className="h-14 w-auto object-contain"
-                      loading="lazy"
-                    />
-                    <span className="mt-4 text-sm font-bold uppercase tracking-wider text-foreground">{v.name}</span>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
+      {/* ═══ Services (lunettes, verres, lentilles, examen) ═══ */}
+      <section data-block="services" aria-labelledby="services-heading">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:py-24 lg:grid-cols-[4fr_8fr] lg:gap-16 lg:px-8">
+          <div>
+            <SectionTitle id="services-heading">Au magasin</SectionTitle>
+            <p className="mt-5 max-w-[46ch] leading-relaxed text-muted-foreground">
+              Nous avons des accords avec les réseaux de soins Kalixa et Carte
+              Blanche.
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* ═══ Magasin ═══ */}
-      <section data-block="magasin" className="bg-muted py-16 sm:py-20 lg:py-28" aria-labelledby="magasin-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-10 sm:gap-16 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <SectionTitle id="magasin-heading">Magasin</SectionTitle>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Plongez dans un monde de clarté et de style chez Optique
-                Queuleu &ndash; où la vision rencontre l&apos;élégance.
-                Découvrez une expérience alliant expertise et service
-                personnalisé ! Nous disposons d&apos;un parking privé.
-              </p>
-              <Link
-                href="/magasin"
-                className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all hover:gap-4"
-              >
-                Découvrir le magasin
-                <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-              </Link>
-            </ScrollReveal>
-
-            <ScrollReveal className="reveal-right">
-              <div className="grid grid-cols-2 gap-5">
-                <div className="img-lift relative aspect-[4/3] overflow-hidden rounded-2xl shadow-layered">
-                  <Image
-                    src="/images/boutique/facade.webp"
-                    alt="Façade de la boutique Optique Queuleu située au 28 rue de Queuleu à Metz"
-                    fill
-                    className="object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="img-lift relative mt-8 aspect-[4/3] overflow-hidden rounded-2xl shadow-layered">
-                  <Image
-                    src="/images/boutique/interieur-2.webp"
-                    alt="Intérieur moderne et élégant du magasin Optique Queuleu avec présentoirs de lunettes"
-                    fill
-                    className="object-cover"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ Services ═══ */}
-      <section data-block="services" className="relative overflow-hidden bg-gradient-to-br from-muted via-white to-muted py-16 sm:py-20 lg:py-28" aria-labelledby="services-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center">
-              <SectionTitle id="services-heading">Services</SectionTitle>
-              <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
-                Toute l&apos;équipe d&apos;Optique Queuleu est à votre
-                disposition afin de vous guider dans le choix de votre solution
-                optique. Vous pouvez ainsi bénéficier de nos accords mutuelles des
-                réseaux de soins Kalixa et Carte Blanche ainsi que de conseils de
-                professionnels.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal className="stagger-children">
-            <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {services.map((service) => (
-                <article
-                  key={service.title}
-                  className="card-3d group rounded-2xl border border-gray-100 bg-white p-8 shadow-layered"
-                  style={{ perspective: "600px" }}
-                >
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 text-primary shadow-inner transition-all duration-500 group-hover:scale-110 group-hover:shadow-primary/20">
-                    {service.icon}
-                  </div>
-                  <h3 className="mt-6 text-lg font-bold uppercase tracking-wide text-foreground">
-                    {service.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {service.description}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ═══ Doctolib ═══ */}
-      <section data-block="doctolib" className="relative overflow-hidden bg-gradient-to-r from-primary to-primary-light py-16 text-white sm:py-20 lg:py-28" aria-labelledby="doctolib-heading">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.15),transparent_60%)]" />
-        <div className="absolute -bottom-10 -left-10 h-60 w-60 rounded-full bg-white/5 blur-2xl" />
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <h2 id="doctolib-heading" className="text-4xl font-bold uppercase tracking-[0.15em] drop-shadow-md sm:text-5xl">
-                Doctolib
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-white/85">
-                Réservez dès maintenant votre rendez-vous pour un examen de vue,
-                un renouvellement de lunettes, un ajustement de votre monture ou
-                tout autre service optique.
-              </p>
-              <a
-                href="https://www.doctolib.fr/opticien/metz/optique-queuleu"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-10 inline-flex items-center gap-3 rounded-sm bg-white px-10 py-4 text-sm font-bold text-primary shadow-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-              >
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                Prendre RDV sur Doctolib
-              </a>
-            </ScrollReveal>
-
-            <ScrollReveal className="reveal-scale">
-              <div className="img-lift relative aspect-[4/3] overflow-hidden rounded-3xl shadow-2xl ring-4 ring-white/20">
-                <Image
-                  src="/images/divers/doctolib.webp"
-                  alt="Prise de rendez-vous en ligne sur Doctolib pour examen de vue chez Optique Queuleu Metz"
-                  fill
-                  className="object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ Contact ═══ */}
-      <section data-block="contact" className="bg-white py-16 sm:py-20 lg:py-28" aria-labelledby="contact-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <SectionTitle id="contact-heading">Contact</SectionTitle>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Vos spécialistes de l&apos;optique restent à votre écoute pour
-                toutes questions relatives aux produits ou services proposés en
-                magasin.
-              </p>
-              <Link
-                href="/contact"
-                className="group mt-8 inline-flex items-center gap-3 rounded-sm bg-primary px-10 py-4 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/30"
-              >
-                Nous contacter
-              </Link>
-            </ScrollReveal>
-
-            <ScrollReveal className="reveal-right">
-              <div className="overflow-hidden rounded-2xl shadow-layered">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2606.5!2d6.1977!3d49.0953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4794dc1b16aa5555%3A0x0!2s28+Rue+de+Queuleu%2C+57070+Metz!5e0!3m2!1sfr!2sfr!4v1700000000000"
-                  width="100%" height="320" style={{ border: 0 }} allowFullScreen loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade" title="Localisation Optique Queuleu sur Google Maps - 28 Rue de Queuleu, 57070 Metz"
-                />
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ Parking Privé ═══ */}
-      <section data-block="parking" className="relative overflow-hidden bg-muted py-16 sm:py-20 lg:py-28" aria-labelledby="parking-heading">
-        <div className="absolute top-10 right-1/4 h-72 w-72 rounded-full bg-accent/5 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <SectionTitle id="parking-heading" color="accent">Parking privé</SectionTitle>
-              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                Vous vous déplacez en voiture et avez du mal à trouver une place
-                de parking autour du magasin ? Nous disposons d&apos;un parking
-                privé, gratuit et accessible. Il suffit d&apos;avancer
-                jusqu&apos;à la porte de garage : l&apos;ouverture est
-                automatique !
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal className="reveal-scale">
-              <div className="img-lift relative aspect-[4/3] overflow-hidden rounded-3xl shadow-layered">
-                <Image
-                  src="/images/boutique/parking.webp"
-                  alt="Parking privé gratuit avec ouverture automatique chez Optique Queuleu à Metz"
-                  fill
-                  className="object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ Prescription & Oomade ═══ */}
-      <section data-block="services-innovants" className="bg-white py-16 sm:py-20 lg:py-28" aria-label="Services innovants">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal className="stagger-children">
-            <div className="grid gap-8 md:grid-cols-2">
-              {/* Prescription en 48h */}
-              <article className="card-3d group overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-layered">
-                <div className="relative aspect-[3/2] overflow-hidden">
-                  <Image
-                    src="/images/boutique/prescription.webp"
-                    alt="Service de prescription de lunettes et lentilles en 48h par télé-expertise avec ophtalmologiste"
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-8">
-                  <h3 className="text-2xl font-bold uppercase tracking-wide text-gradient">
-                    Prescription en 48h*
-                  </h3>
-                  <p className="mt-4 leading-relaxed text-muted-foreground">
-                    Obtenez rapidement une ordonnance lunettes et lentilles
-                    grâce à notre service de télé-expertise, validée par un
-                    ophtalmologiste.
-                  </p>
-                  <Link
-                    href="/prescription-48h"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary transition-all hover:gap-4"
-                  >
-                    Découvrir
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+          <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+            {services.map((service) => (
+              <div key={service.title}>
+                <dt className="text-lg font-semibold text-ink">{service.title}</dt>
+                <dd className="mt-2 leading-relaxed text-muted-foreground">
+                  {service.description}{" "}
+                  <Link href={service.href} className="link whitespace-nowrap">
+                    {service.link}
                   </Link>
-                </div>
-              </article>
-
-              {/* Oomade – Vision Minute */}
-              <article className="card-3d group overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-layered">
-                <div className="flex aspect-[3/2] items-center justify-center bg-muted p-10">
-                  <Image
-                    src="/images/marques/oomade.webp"
-                    alt="Logo Oomade - Service d'impression 3D de montures de lunettes en 15 minutes"
-                    width={400}
-                    height={80}
-                    className="h-auto w-full max-w-xs object-contain transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-8">
-                  <h3 className="text-2xl font-bold uppercase tracking-wide text-gradient">
-                    Oomade &ndash; Vision Minute
-                  </h3>
-                  <p className="mt-4 leading-relaxed text-muted-foreground">
-                    Votre monture reconstituée en 15 minutes grâce à
-                    l&apos;impression 3D, directement à partir de vos verres
-                    existants.
-                  </p>
-                  <Link
-                    href="/vision-minute"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary transition-all hover:gap-4"
-                  >
-                    En savoir plus
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-                  </Link>
-                </div>
-              </article>
-            </div>
-          </ScrollReveal>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* ═══ Réseaux sociaux ═══ */}
-      <section data-block="reseaux" className="relative overflow-hidden bg-muted py-16 sm:py-20 lg:py-28" aria-labelledby="social-heading">
-        <div className="absolute -top-20 left-1/3 h-80 w-80 rounded-full bg-primary/5 blur-3xl" />
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center">
-              <SectionTitle id="social-heading">Retrouvez-nous sur les réseaux</SectionTitle>
-            </div>
-          </ScrollReveal>
+      {/* ═══ Prescription & Vision Minute ═══ */}
+      <section data-block="services-innovants" className="bg-muted" aria-labelledby="depannage-heading">
+        <div className="mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-8">
+          <SectionTitle id="depannage-heading">Quand c&apos;est urgent</SectionTitle>
+          <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-2 lg:gap-16">
+            <article className="border-t-2 border-ink pt-5">
+              <h3 className="text-xl font-semibold text-ink sm:text-2xl">Une ordonnance en 48&nbsp;h</h3>
+              <p className="mt-3 max-w-[56ch] leading-relaxed text-muted-foreground">
+                Notre service de télé-expertise vous permet d&apos;obtenir une
+                ordonnance pour vos lunettes et lentilles, validée par un
+                ophtalmologiste, sous 48 heures ouvrées.{" "}
+                <Link href="/prescription-48h" className="link">
+                  Comment ça marche
+                </Link>
+              </p>
+            </article>
+            <article className="border-t-2 border-ink pt-5">
+              <h3 className="text-xl font-semibold text-ink sm:text-2xl">Une monture cassée, refaite en 15&nbsp;minutes</h3>
+              <p className="mt-3 max-w-[56ch] leading-relaxed text-muted-foreground">
+                Avec Vision Minute, nous imprimons en 3D une monture provisoire à
+                partir de vos verres, grâce à la technologie OOMADE.{" "}
+                <Link href="/vision-minute" className="link">
+                  Voir Vision Minute
+                </Link>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-          <ScrollReveal className="stagger-children">
-            <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-3">
-              {socialImages.map((img) => (
-                <a
-                  key={img.src}
-                  href={img.href ?? INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${img.alt} — voir sur l'Instagram d'Optique Queuleu`}
-                  className="img-lift group relative block aspect-square overflow-hidden rounded-2xl shadow-layered"
-                >
-                  <Image
-                    src={img.src}
-                    alt={`${img.alt} - Collection de lunettes disponible chez Optique Queuleu Metz`}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  <span className="absolute inset-0 flex items-center justify-center text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                    <svg className="h-8 w-8 drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" /></svg>
-                  </span>
-                </a>
-              ))}
+      {/* ═══ Venir au magasin : adresse, horaires, parking, contact ═══ */}
+      <section data-block="magasin" aria-labelledby="magasin-heading">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <div className="grid grid-cols-[3fr_2fr] gap-3 sm:gap-4">
+            <div className="relative min-h-72 overflow-hidden rounded-sm lg:min-h-[30rem]">
+              <Image
+                src="/images/boutique/contact.webp"
+                alt="Vitrine d'Optique Queuleu au 28 rue de Queuleu à Metz"
+                fill
+                sizes="(min-width: 1024px) 30vw, 60vw"
+                className="object-cover object-[35%_50%]"
+              />
             </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <nav className="mt-12 flex items-center justify-center gap-6" aria-label="Réseaux sociaux">
-              <a
-                href={FACEBOOK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 rounded-sm bg-primary px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:scale-105 hover:shadow-xl"
-                aria-label="Suivez Optique Queuleu sur Facebook"
-              >
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
-                Facebook
-              </a>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 rounded-sm bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-pink-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl"
-                aria-label="Suivez Optique Queuleu sur Instagram"
-              >
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" /></svg>
-                Instagram
-              </a>
-            </nav>
-          </ScrollReveal>
+            <div className="relative overflow-hidden rounded-sm">
+              <Image
+                src="/images/boutique/parking.webp"
+                alt="Entrée du parking privé gratuit d'Optique Queuleu à Metz"
+                fill
+                sizes="(min-width: 1024px) 20vw, 40vw"
+                className="object-cover object-[58%_50%]"
+              />
+            </div>
+          </div>
+          <div className="lg:self-center">
+            <SectionTitle id="magasin-heading">28 rue de Queuleu, à Metz</SectionTitle>
+            <dl className="mt-7 divide-y divide-line border-y border-line">
+              <div className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[8rem_1fr]">
+                <dt className="font-semibold text-ink">Horaires</dt>
+                <dd className="leading-relaxed text-muted-foreground">
+                  Lundi 14h-19h
+                  <br />
+                  Mardi à vendredi 9h-12h et 14h-19h
+                  <br />
+                  Samedi 9h-12h et 14h-18h
+                </dd>
+              </div>
+              <div className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[8rem_1fr]">
+                <dt className="font-semibold text-ink">Parking</dt>
+                <dd className="leading-relaxed text-muted-foreground">
+                  Privé et gratuit. Avancez jusqu&apos;à la porte de garage&nbsp;:
+                  l&apos;ouverture est automatique.
+                </dd>
+              </div>
+              <div className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[8rem_1fr]">
+                <dt className="font-semibold text-ink">Téléphone</dt>
+                <dd>
+                  <a href="tel:+33387373036" className="link">
+                    03 87 37 30 36
+                  </a>
+                </dd>
+              </div>
+            </dl>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <ItineraryButton />
+              <Link href="/contact" className="link">
+                Nous écrire
+              </Link>
+              <Link href="/magasin" className="link">
+                Visiter le magasin
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </>

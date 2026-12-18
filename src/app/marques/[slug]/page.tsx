@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import RdvBand from "@/components/RdvBand";
 import { notFound } from "next/navigation";
-import ScrollReveal from "@/components/ScrollReveal";
 import { brands, categoryLabels } from "../brands-data";
 import { getBrandDetail } from "../brands-details";
 import BrandContactSection from "./BrandContactSection";
@@ -173,30 +173,19 @@ export default async function BrandPage({
       {/* Hero */}
       <BrandHero brand={brand} />
 
-      {/* Fiche marque — sur fond muted quand la galerie (muted) est absente :
-          la section contact qui suit est toujours blanche, deux fonds identiques
-          ne doivent jamais se toucher. */}
       <section
-        className={`${hasGallery ? "bg-white" : "bg-muted"} py-14 sm:py-20 lg:py-24`}
+        className="py-14 sm:py-20 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">
-            <ScrollReveal>
-              <div className="flex flex-wrap gap-2">
-                {brand.categories.map((cat) => (
-                  <span
-                    key={cat}
-                    className="rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
-                  >
-                    {categoryLabels[cat]}
-                  </span>
-                ))}
-              </div>
+              <p className="text-muted-foreground">
+                {brand.categories.map((cat) => categoryLabels[cat]).join(", ")}
+              </p>
 
               {detail?.tagline && (
                 <Tagline
                   data-testid="brand-tagline"
-                  className="mt-8 text-xl font-medium leading-snug text-foreground sm:text-2xl"
+                  className="mt-4 text-xl font-semibold leading-snug text-ink sm:text-3xl"
                 >
                   {detail.tagline.replace(/ +([?!:])/g, "\u00a0$1")}
                 </Tagline>
@@ -207,7 +196,7 @@ export default async function BrandPage({
                   {detail.story.map((paragraph, index) => (
                     <p
                       key={index}
-                      className="text-lg leading-relaxed text-foreground/85"
+                      className="text-lg leading-relaxed text-foreground"
                     >
                       {paragraph}
                     </p>
@@ -215,7 +204,7 @@ export default async function BrandPage({
                 </div>
               ) : (
                 brand.description && (
-                  <p className="mt-8 text-lg leading-relaxed text-foreground/85">
+                  <p className="mt-8 text-lg leading-relaxed text-foreground">
                     {brand.description}
                   </p>
                 )
@@ -226,9 +215,9 @@ export default async function BrandPage({
               {brand.whyChosen ? (
                 <div
                   data-testid="brand-why-chosen"
-                  className="mt-10 border-l-2 border-accent pl-5"
+                  className="mt-12"
                 >
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                  <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                     Pourquoi nous l&rsquo;avons choisie
                   </h2>
                   <p className="mt-3 text-lg leading-relaxed text-foreground">
@@ -245,12 +234,12 @@ export default async function BrandPage({
 
               {detail?.savoirFaire?.length ? (
                 <div data-testid="brand-savoirfaire" className="mt-12">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                  <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                     Savoir-faire
                   </h2>
                   <div className="mt-5 space-y-5">
                     {detail.savoirFaire.map((paragraph, index) => (
-                      <p key={index} className="text-base leading-relaxed text-foreground/85">
+                      <p key={index} className="text-base leading-relaxed text-foreground">
                         {paragraph}
                       </p>
                     ))}
@@ -264,7 +253,7 @@ export default async function BrandPage({
                     href={detail?.website ?? brand.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-light"
+                    className="link inline-flex items-center gap-2"
                   >
                     Visiter le site {brand.name}
                     <svg
@@ -283,7 +272,6 @@ export default async function BrandPage({
                   </a>
                 </p>
               )}
-            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -297,59 +285,13 @@ export default async function BrandPage({
       {/* Marques similaires */}
       <RelatedBrands brands={relatedBrands} />
 
-      {/* Services complémentaires — muted si les similaires (muted) sont absentes :
-          la section contact qui précède alors est blanche. */}
-      <section
-        className={`${relatedBrands.length > 0 ? "bg-white" : "bg-muted"} py-14 sm:py-20 lg:py-24`}
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="mb-10 text-center">
-            <h2 className="text-2xl font-bold text-foreground">
-              Complétez votre équipement optique
-            </h2>
-            <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-              Découvrez nos autres services et produits
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                href: "/verres",
-                title: "Verres correcteurs",
-                desc: "Verres ZEISS, Essilor, Seiko adaptés à votre vue",
-              },
-              {
-                href: "/lentilles",
-                title: "Lentilles de contact",
-                desc: "Solutions de correction pour tous types de vue",
-              },
-              {
-                href: "/magasin",
-                title: "Notre magasin",
-                desc: "Venez essayer nos montures à Metz Queuleu",
-              },
-              {
-                href: "/contact",
-                title: "Prendre rendez-vous",
-                desc: "Réservez votre essayage en ligne",
-              },
-            ].map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="group block rounded-2xl border border-gray-200 bg-white p-6 text-center transition-all hover:border-primary/50 hover:shadow-lg"
-              >
-                <h3 className="text-base font-semibold text-foreground group-hover:text-primary sm:text-lg">
-                  {link.title}
-                </h3>
-                <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
-                  {link.desc}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <RdvBand title="Et pour les verres&nbsp;?">
+        <p>
+          Nous montons <Link href="/verres">vos verres</Link> ZEISS, Essilor ou
+          Seiko au magasin, et préparons aussi{" "}
+          <Link href="/lentilles">vos lentilles</Link>.
+        </p>
+      </RdvBand>
     </>
   );
 }

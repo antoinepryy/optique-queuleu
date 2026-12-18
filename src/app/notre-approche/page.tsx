@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
+import RdvBand from "@/components/RdvBand";
 import SectionTitle from "@/components/SectionTitle";
-import ScrollReveal from "@/components/ScrollReveal";
 import { DOCTOLIB_URL } from "@/components/BookingCta";
 import { TEAM_PHOTO } from "@/lib/visuals";
 
@@ -45,31 +46,26 @@ export const metadata: Metadata = {
 // Les 8 étapes, titres exacts du plan 2026-2027 (section 6). Pas de
 // description inventée : seulement des liens vers des pages existantes.
 const etapes: {
-  numero: string;
   titre: string;
   lien?: { href: string; label: string };
 }[] = [
-  { numero: "01", titre: "Vous écouter" },
+  { titre: "Vous écouter" },
   {
-    numero: "02",
     titre: "Analyser votre vision",
     lien: { href: "/bilan-vision-zeiss", label: "Découvrir le Bilan Vision ZEISS" },
   },
   {
-    numero: "03",
     titre: "Trouver votre monture",
     lien: { href: "/marques", label: "Nos collections" },
   },
   {
-    numero: "04",
     titre: "Choisir vos verres",
     lien: { href: "/verres", label: "Nos verres" },
   },
-  { numero: "05", titre: "Prendre vos mesures" },
-  { numero: "06", titre: "Préparer vos lunettes" },
-  { numero: "07", titre: "Les ajuster" },
+  { titre: "Prendre vos mesures" },
+  { titre: "Préparer vos lunettes" },
+  { titre: "Les ajuster" },
   {
-    numero: "08",
     titre: "Vous accompagner dans le temps",
     lien: { href: "#apres-achat", label: "Après l'achat" },
   },
@@ -85,7 +81,7 @@ const engagements = [
   // src/app/magasin/page.tsx (liste des avantages)
   "Verres fabriqués en France",
   // src/app/magasin/page.tsx (liste des avantages)
-  "Tiers payant : simplifiez vos démarches administratives !",
+  "Tiers payant, pour simplifier vos démarches",
   // src/app/magasin/page.tsx (liste des avantages)
   "Partenaires mutuelles",
   // Plan 2026-2027, section 7 (principe de fidélisation)
@@ -96,7 +92,7 @@ const engagements = [
 // client. Textes rédigés par nous, à valider par Romain.
 const suivi = [
   {
-    moment: "Vers J+15",
+    moment: "Après deux semaines",
     texte:
       "Nous vérifions votre adaptation à vos nouvelles lunettes et vous proposons un réglage si nécessaire.",
   },
@@ -111,217 +107,100 @@ const suivi = [
   },
 ];
 
-const clockIcon = (
-  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>
-);
-
-const checkIcon = (
-  <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-  </svg>
-);
-
 export default function NotreApprochePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative flex min-h-80 items-center pt-20 pb-10 sm:min-h-96" aria-label="Bannière Notre approche">
-        <Image
-          src={OG_IMAGE}
-          alt="Intérieur du magasin Optique Queuleu à Metz"
-          fill
-          sizes="100vw"
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-white/80">
-            Notre approche
-          </p>
-          <h1 className="mt-3 text-3xl font-bold uppercase tracking-[0.1em] text-white sm:text-4xl lg:text-5xl">
-            Notre façon de prendre soin de votre vision
-          </h1>
-          <nav className="mt-4 text-sm text-white/70" aria-label="Fil d'Ariane">
-            <Link href="/" className="hover:text-white">
-              Accueil
-            </Link>
-            <span className="mx-2" aria-hidden="true">&gt;</span>
-            <span className="text-white">Notre approche</span>
-          </nav>
-          <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-white/90">
-            De notre premier échange au suivi de vos lunettes, voici le travail
-            de votre opticien, étape par étape.
-          </p>
-          <a
-            href={DOCTOLIB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-sm bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
-          >
-            {clockIcon}
-            Prendre rendez-vous
-          </a>
-        </div>
-      </section>
+      <PageHero
+        title="Notre façon de prendre soin de votre vision"
+        intro="De notre premier échange au suivi de vos lunettes, voici le travail de votre opticien, étape par étape."
+        crumbs={[{ label: "Accueil", href: "/" }, { label: "Notre approche" }]}
+        image={{ src: OG_IMAGE, alt: "Intérieur du magasin Optique Queuleu à Metz" }}
+      >
+        <a href={DOCTOLIB_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+          Prendre rendez-vous
+        </a>
+      </PageHero>
 
-      {/* L'expérience Optique Queuleu : les 8 étapes */}
-      <section id="experience" className="scroll-mt-24 bg-muted py-14 sm:py-20 lg:py-24" aria-labelledby="experience-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center">
-              <p className="text-sm font-semibold uppercase tracking-widest text-accent">
-                Notre approche
-              </p>
-              <h2 id="experience-heading" className="mt-4 text-3xl font-bold uppercase tracking-wide text-foreground sm:text-4xl">
-                L&apos;expérience Optique Queuleu
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal className="stagger-children">
-            <ol className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {etapes.map((etape) => (
-                <li
-                  key={etape.numero}
-                  className="card-3d rounded-2xl border border-gray-100 bg-white p-6"
-                >
-                  <p className="text-4xl font-extrabold text-primary/25" aria-hidden="true">
-                    {etape.numero}
-                  </p>
-                  <h3 className="mt-2 text-base font-bold uppercase tracking-wide text-foreground">
-                    {`${etape.numero} ${etape.titre}`}
-                  </h3>
-                  {etape.lien && (
-                    <Link
-                      href={etape.lien.href}
-                      className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
-                    >
-                      {etape.lien.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </ScrollReveal>
+      {/* L'expérience Optique Queuleu : les 8 étapes, dans l'ordre */}
+      <section id="experience" className="scroll-mt-24" aria-labelledby="experience-heading">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-16 sm:py-24 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:px-8">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionTitle id="experience-heading">De l&apos;écoute au suivi, en huit étapes</SectionTitle>
+          </div>
+          <ol className="border-t border-line">
+            {etapes.map((etape, i) => (
+              <li key={etape.titre} className="grid grid-cols-[2.25rem_1fr] items-baseline gap-x-3 border-b border-line py-5 sm:grid-cols-[2.25rem_1fr_auto]">
+                <span className="tabular-nums text-muted-foreground" aria-hidden="true">{i + 1}</span>
+                <h3 className="text-lg font-semibold text-ink sm:text-xl">{etape.titre}</h3>
+                {etape.lien && (
+                  <Link href={etape.lien.href} className="link col-start-2 mt-1 justify-self-start text-[0.9375rem] sm:col-start-3 sm:mt-0">
+                    {etape.lien.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       {/* Notre équipe */}
-      <section id="equipe" className="scroll-mt-24 bg-white py-14 sm:py-20 lg:py-24" aria-labelledby="equipe-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-10 sm:gap-16 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <SectionTitle id="equipe-heading">Notre équipe</SectionTitle>
-              <p className="mt-6 leading-relaxed text-muted-foreground">
-                Romain et l&apos;équipe vous conseillent à chaque étape.
-              </p>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                Notre équipe reste fidèle à sa philosophie : un accompagnement
-                personnalisé pour chaque membre de la famille.
-              </p>
-            </ScrollReveal>
-            <ScrollReveal className="reveal-right">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                <Image
-                  src={TEAM_PHOTO.src}
-                  alt={TEAM_PHOTO.alt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </ScrollReveal>
+      <section id="equipe" className="scroll-mt-24 bg-muted" aria-labelledby="equipe-heading">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:py-24 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16 lg:px-8">
+          <div>
+            <SectionTitle id="equipe-heading">Notre équipe</SectionTitle>
+            <p className="mt-5 max-w-[50ch] leading-relaxed text-muted-foreground sm:text-lg">
+              Romain et l&apos;équipe vous conseillent à chaque étape. Notre
+              philosophie n&apos;a pas changé&nbsp;: un accompagnement personnalisé
+              pour chaque membre de la famille.
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* Nos engagements */}
-      <section id="engagements" className="scroll-mt-24 bg-muted py-14 sm:py-20 lg:py-24" aria-labelledby="engagements-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center">
-              <SectionTitle id="engagements-heading">Nos engagements</SectionTitle>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal className="stagger-children">
-            <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {engagements.map((engagement) => (
-                <li
-                  key={engagement}
-                  className="flex items-center gap-3 rounded-xl bg-white p-5 font-semibold text-foreground"
-                >
-                  {checkIcon}
-                  {engagement}
-                </li>
-              ))}
-            </ul>
-          </ScrollReveal>
+          <div className="relative aspect-[3/2] overflow-hidden rounded-sm">
+            <Image
+              src={TEAM_PHOTO.src}
+              alt={TEAM_PHOTO.alt}
+              fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </section>
 
       {/* Après l'achat */}
-      <section id="apres-achat" className="scroll-mt-24 bg-white py-14 sm:py-20 lg:py-24" aria-labelledby="apres-achat-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center">
-              <p className="text-sm font-semibold uppercase tracking-widest text-accent">
-                08 Vous accompagner dans le temps
-              </p>
-              <h2 id="apres-achat-heading" className="mt-4 text-3xl font-bold uppercase tracking-wide text-foreground sm:text-4xl">
-                Après l&apos;achat
-              </h2>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal className="stagger-children">
-            <ol className="mt-16 grid gap-6 md:grid-cols-3">
-              {suivi.map((etape) => (
-                <li
-                  key={etape.moment}
-                  className="card-3d rounded-2xl border border-gray-100 bg-white p-6"
-                >
-                  <h3 className="text-xl font-bold uppercase tracking-wide text-primary">
-                    {etape.moment}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {etape.texte}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </ScrollReveal>
+      <section id="apres-achat" className="scroll-mt-24" aria-labelledby="apres-achat-heading">
+        <div className="mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-8">
+          <SectionTitle id="apres-achat-heading">Après l&apos;achat, on se revoit</SectionTitle>
+          <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+            {suivi.map((etape) => (
+              <li key={etape.moment} className="border-t-2 border-ink pt-4">
+                <h3 className="text-lg font-semibold text-ink">{etape.moment}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{etape.texte}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* CTA final */}
-      <section className="bg-muted py-14 sm:py-20 lg:py-24" aria-labelledby="cta-heading">
-        <ScrollReveal className="reveal-scale">
-          <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
-            <h2 id="cta-heading" className="text-3xl font-bold uppercase tracking-wide text-foreground sm:text-4xl">
-              Prendre rendez-vous
-            </h2>
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a
-                href={DOCTOLIB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
-              >
-                {clockIcon}
-                Prendre rendez-vous
-              </a>
-              <Link
-                href="/magasin"
-                className="inline-flex items-center rounded-sm border border-primary px-8 py-3.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
-              >
-                Le magasin
-              </Link>
-            </div>
-          </div>
-        </ScrollReveal>
+      {/* Nos engagements */}
+      <section id="engagements" className="scroll-mt-24" aria-labelledby="engagements-heading">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 pb-16 sm:pb-24 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:px-8">
+          <SectionTitle id="engagements-heading">Nos engagements</SectionTitle>
+          <ul className="border-t border-line">
+            {engagements.map((engagement) => (
+              <li key={engagement} className="border-b border-line py-3.5 font-medium text-ink">
+                {engagement}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
+
+      <RdvBand>
+        <p>
+          Ou passez nous voir&nbsp;: <Link href="/magasin">le magasin</Link> est au 28
+          rue de Queuleu, avec un parking privé gratuit.
+        </p>
+      </RdvBand>
     </>
   );
 }

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import ScrollReveal from "@/components/ScrollReveal";
+import { frTypo } from "@/lib/typo";
+import PageHero from "@/components/PageHero";
 import { articles } from "./articles-data";
 
 export const metadata: Metadata = {
@@ -35,6 +36,8 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
+  const [latest, ...older] = articles;
+
   // Schema.org Blog structured data
   const blogStructuredData = {
     "@context": "https://schema.org",
@@ -77,132 +80,64 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogStructuredData) }}
       />
 
-      {/* Hero Banner */}
-      <section
-        className="relative flex h-64 items-center pt-20 sm:h-80"
-        aria-label="En-tête du blog"
-      >
-        <Image
-          src="/images/boutique/interieur-1.webp"
-          alt="Intérieur moderne du magasin Optique Queuleu à Metz"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <h1 className="text-3xl font-bold uppercase tracking-[0.12em] text-white sm:text-4xl sm:tracking-[0.15em] lg:text-5xl">
-            Blog Optique Queuleu Metz
-          </h1>
-          <nav className="mt-4 text-sm text-white/70" aria-label="Fil d'Ariane">
-            <Link href="/" className="hover:text-white">
-              Accueil
-            </Link>
-            <span className="mx-2">&gt;</span>
-            <span className="text-white">Blog</span>
-          </nav>
-        </div>
-      </section>
+      <PageHero
+        title="Actualités et conseils"
+        intro="Les nouvelles du magasin, les marques qui arrivent et quelques conseils pour choisir vos lunettes."
+        crumbs={[{ label: "Accueil", href: "/" }, { label: "Blog" }]}
+      />
 
-      {/* Articles */}
-      <section
-        className="bg-white py-14 sm:py-20 lg:py-24"
-        aria-label="Articles du blog optique"
-      >
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal className="stagger-children">
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {articles.map((article, index) => (
-                <Link
-                  key={article.slug}
-                  href={`/blog/${article.slug}`}
-                  className="group"
-                >
-                  <article
-                    className="h-full overflow-hidden rounded-2xl border border-gray-100 bg-white transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:border-primary/20"
-                    itemScope
-                    itemType="https://schema.org/BlogPosting"
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden">
+      <section aria-label="Articles du blog optique">
+        <div className="mx-auto max-w-7xl px-6 py-14 sm:py-20 lg:px-8">
+          <article className="border-b border-line pb-12 sm:pb-16">
+            <Link href={`/blog/${latest.slug}`} className="group grid gap-6 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-14">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-muted">
+                <Image
+                  src={latest.image}
+                  alt={latest.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <div>
+                <time className="text-sm text-muted-foreground" dateTime={latest.dateISO}>{latest.date}</time>
+                <h2 className="heading-2 mt-2 underline-offset-[6px] group-hover:underline">{frTypo(latest.title)}</h2>
+                <p className="mt-4 max-w-[54ch] leading-relaxed text-muted-foreground">{frTypo(latest.excerpt)}</p>
+              </div>
+            </Link>
+          </article>
+
+          <ul className="mt-12 grid gap-x-8 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
+            {older.map((article) => (
+              <li key={article.slug}>
+                <Link href={`/blog/${article.slug}`} className="group block">
+                  <article>
+                    <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-muted">
                       <Image
                         src={article.image}
                         alt={article.imageAlt}
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading={index < 3 ? "eager" : "lazy"}
-                        itemProp="image"
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover"
                       />
                     </div>
-                    <div className="p-6">
-                      <time
-                        className="text-xs font-medium uppercase tracking-wider text-primary"
-                        dateTime={article.dateISO}
-                        itemProp="datePublished"
-                      >
-                        {article.date}
-                      </time>
-                      <h2
-                        className="mt-2 text-lg font-semibold leading-snug text-foreground group-hover:text-primary transition-colors duration-300"
-                        itemProp="headline"
-                      >
-                        {article.title}
-                      </h2>
-                      <p
-                        className="mt-3 text-sm leading-relaxed text-muted-foreground"
-                        itemProp="description"
-                      >
-                        {article.excerpt}
-                      </p>
-                      <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">
-                        Lire l&apos;article
-                        <svg
-                          className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M9 5l7 7-7 7"
-                          />
-                        </svg>
-                      </span>
-                    </div>
+                    <time className="mt-4 block text-sm text-muted-foreground" dateTime={article.dateISO}>{article.date}</time>
+                    <h2 className="mt-1 text-lg font-semibold leading-snug text-ink underline-offset-4 group-hover:underline">
+                      {frTypo(article.title)}
+                    </h2>
+                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{frTypo(article.excerpt)}</p>
                   </article>
                 </Link>
-              ))}
-            </div>
-          </ScrollReveal>
+              </li>
+            ))}
+          </ul>
 
-          {/* Liens internes SEO */}
-          <div className="mx-auto mt-16 max-w-4xl text-center">
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Découvrez également nos{" "}
-              <Link
-                href="/marques"
-                className="font-medium text-primary hover:underline"
-              >
-                collections de marques
-              </Link>
-              , explorez notre gamme de{" "}
-              <Link
-                href="/verres"
-                className="font-medium text-primary hover:underline"
-              >
-                verres optiques
-              </Link>{" "}
-              ou visitez notre{" "}
-              <Link
-                href="/magasin"
-                className="font-medium text-primary hover:underline"
-              >
-                magasin à Metz
-              </Link>
-              .
-            </p>
-          </div>
+          <p className="mt-16 max-w-[62ch] leading-relaxed text-muted-foreground">
+            À voir aussi&nbsp;: nos <Link href="/marques" className="link">marques de lunettes</Link>, nos{" "}
+            <Link href="/verres" className="link">verres optiques</Link> et{" "}
+            <Link href="/magasin" className="link">le magasin à Metz</Link>.
+          </p>
         </div>
       </section>
     </>

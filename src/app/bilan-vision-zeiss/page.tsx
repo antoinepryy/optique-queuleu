@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
+import RdvBand from "@/components/RdvBand";
 import SectionTitle from "@/components/SectionTitle";
-import ScrollReveal from "@/components/ScrollReveal";
 import { DOCTOLIB_URL } from "@/components/BookingCta";
-import { VISUCORE_DEVICE_PHOTO } from "@/lib/visuals";
+import { VISUCORE_DEVICE_PHOTO, VISUCORE_PHOTO } from "@/lib/visuals";
 
 const PAGE_URL = "https://www.optiquequeuleu.com/bilan-vision-zeiss";
 const OG_IMAGE = "/images/boutique/magasin.webp";
@@ -53,198 +54,107 @@ const benefices = [
 // à la 2e personne (« afin que vous compreniez votre vision »).
 const etapes = [
   {
-    numero: "01",
     titre: "Nous échangeons",
     description:
       "Habitudes visuelles, travail, écrans, conduite, sport et difficultés rencontrées.",
   },
   {
-    numero: "02",
     titre: "Nous analysons votre vision",
     description:
       "Utilisation du nouvel équipement ZEISS VISUCORE 500 dans l'espace de réfraction.",
   },
   {
-    numero: "03",
     titre: "Nous affinons votre correction",
     description:
       "Comparaison et ajustement selon les réponses et le confort visuel.",
   },
   {
-    numero: "04",
     titre: "Nous vous expliquons",
     description:
       "Les résultats sont traduits simplement afin que vous compreniez votre vision.",
   },
   {
-    numero: "05",
     titre: "Nous construisons votre équipement",
     description:
       "Choix de la monture, des verres et des traitements selon les usages réels.",
   },
 ];
 
-const clockIcon = (
-  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>
-);
-
 export default function BilanVisionZeissPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative flex min-h-80 items-center pt-20 pb-10 sm:min-h-96" aria-label="Bannière Bilan Vision ZEISS">
-        <Image
-          src={OG_IMAGE}
-          alt="Intérieur du magasin Optique Queuleu à Metz"
-          fill
-          sizes="100vw"
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <h1 className="text-3xl font-bold uppercase tracking-[0.12em] text-white sm:text-4xl sm:tracking-[0.15em] lg:text-5xl">
-            Bilan Vision ZEISS
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-            Votre examen se fait sur le VISUCORE 500, dans notre espace de
-            réfraction. Nous ajustons votre correction, puis nous vous
-            expliquons les résultats avant de choisir vos verres.
-          </p>
-          <nav className="mt-4 text-sm text-white/70" aria-label="Fil d'Ariane">
-            <Link href="/" className="hover:text-white">
-              Accueil
-            </Link>
-            <span className="mx-2" aria-hidden="true">&gt;</span>
-            <span className="text-white">Bilan Vision ZEISS</span>
-          </nav>
-          <a
-            href={DOCTOLIB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-sm bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
-          >
-            {clockIcon}
-            Prendre rendez-vous
-          </a>
-        </div>
-      </section>
-
-      {/* Une nouvelle expérience de mesure et de conseil */}
-      <section className="bg-white py-14 sm:py-20 lg:py-24" aria-labelledby="experience-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-10 sm:gap-16 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <p className="text-sm font-semibold uppercase tracking-widest text-accent">
-                ZEISS VISUCORE 500
-              </p>
-              <SectionTitle id="experience-heading">
-                Une nouvelle expérience de mesure et de conseil
-              </SectionTitle>
-              <p className="mt-6 leading-relaxed text-muted-foreground">
-                Le ZEISS VISUCORE 500 n&apos;est pas seulement un nouvel
-                appareil : c&apos;est une nouvelle façon de mesurer votre
-                vision et de vous conseiller. Ce qui change pour vous :
-              </p>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {benefices.map((benefice) => (
-                  <li key={benefice} className="flex items-center gap-3 font-semibold text-foreground">
-                    <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                    </svg>
-                    {benefice}
-                  </li>
-                ))}
-              </ul>
-            </ScrollReveal>
-            <ScrollReveal className="reveal-right">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                <Image
-                  src={VISUCORE_DEVICE_PHOTO.src}
-                  alt={VISUCORE_DEVICE_PHOTO.alt}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <p className="mt-2 text-right text-xs text-muted-foreground">
-                {VISUCORE_DEVICE_PHOTO.credit}
-              </p>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title="Bilan Vision ZEISS"
+        intro="Votre examen se fait sur le VISUCORE 500, dans notre espace de réfraction. Nous ajustons votre correction, puis nous vous expliquons les résultats avant de choisir vos verres."
+        crumbs={[{ label: "Accueil", href: "/" }, { label: "Bilan Vision ZEISS" }]}
+        image={VISUCORE_PHOTO}
+        imageClassName="object-[35%_50%]"
+        credit={VISUCORE_PHOTO.credit}
+      >
+        <a href={DOCTOLIB_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+          Prendre rendez-vous
+        </a>
+      </PageHero>
 
       {/* Les 5 étapes */}
-      <section className="bg-muted py-14 sm:py-20 lg:py-24" aria-labelledby="etapes-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="text-center">
-              <p className="text-sm font-semibold uppercase tracking-widest text-accent">
-                Bilan Vision ZEISS - Optique Queuleu
-              </p>
-              <h2 id="etapes-heading" className="mt-4 text-3xl font-bold uppercase tracking-wide text-foreground sm:text-4xl">
-                Votre bilan en 5 étapes
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal className="stagger-children">
-            <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
-              {etapes.map((etape) => (
-                <li
-                  key={etape.numero}
-                  className="card-3d rounded-2xl border border-gray-100 bg-white p-6"
-                >
-                  <p className="text-4xl font-extrabold text-primary/25" aria-hidden="true">
-                    {etape.numero}
-                  </p>
-                  <h3 className="mt-2 text-base font-bold uppercase tracking-wide text-foreground">
-                    {`${etape.numero} - ${etape.titre}`}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {etape.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </ScrollReveal>
+      <section aria-labelledby="etapes-heading">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-16 sm:py-24 lg:grid-cols-[4fr_8fr] lg:gap-16 lg:px-8">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionTitle id="etapes-heading">Votre bilan en cinq étapes</SectionTitle>
+          </div>
+          <ol className="border-t border-line">
+            {etapes.map((etape, i) => (
+              <li key={etape.titre} className="grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-2 border-b border-line py-6 lg:grid-cols-[2.25rem_5fr_6fr]">
+                <span className="pt-0.5 tabular-nums text-muted-foreground" aria-hidden="true">{i + 1}</span>
+                <h3 className="text-lg font-semibold leading-snug text-ink sm:text-xl">{etape.titre}</h3>
+                <p className="col-start-2 leading-relaxed text-muted-foreground lg:col-start-3">{etape.description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* CTA final */}
-      <section className="bg-white py-14 sm:py-20 lg:py-24" aria-labelledby="cta-heading">
-        <ScrollReveal className="reveal-scale">
-          <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
-            <h2 id="cta-heading" className="text-3xl font-bold uppercase tracking-wide text-foreground sm:text-4xl">
-              Votre Bilan Vision ZEISS
-            </h2>
-            <div className="mt-8 flex justify-center">
-              <a
-                href={DOCTOLIB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
-              >
-                {clockIcon}
-                Prendre rendez-vous pour mon bilan visuel
-              </a>
+      {/* L'appareil */}
+      <section className="bg-muted" aria-labelledby="experience-heading">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:py-24 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16 lg:px-8">
+          <figure>
+            <div className="relative aspect-[3/2] overflow-hidden rounded-sm">
+              <Image
+                src={VISUCORE_DEVICE_PHOTO.src}
+                alt={VISUCORE_DEVICE_PHOTO.alt}
+                fill
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                className="object-cover"
+              />
             </div>
-            <p className="mx-auto mt-8 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              Le Bilan Vision réalisé par votre opticien ne remplace pas une
-              consultation chez l&apos;ophtalmologiste lorsqu&apos;un suivi
-              médical est nécessaire.
+            <figcaption className="mt-2 text-sm text-muted-foreground">{VISUCORE_DEVICE_PHOTO.credit}</figcaption>
+          </figure>
+          <div>
+            <SectionTitle id="experience-heading">Ce qui change avec le VISUCORE 500</SectionTitle>
+            <p className="mt-5 leading-relaxed text-muted-foreground sm:text-lg">
+              Une nouvelle façon de mesurer votre vision et de vous conseiller.
             </p>
-            <p className="mt-6 text-sm">
-              <Link href="/notre-approche" className="font-semibold text-primary hover:underline">
-                Découvrir notre approche
-              </Link>
+            <ul className="mt-6 border-t border-[#c3ced7]">
+              {benefices.map((benefice) => (
+                <li key={benefice} className="border-b border-[#c3ced7] py-3 font-medium text-ink">
+                  {benefice}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-7">
+              <Link href="/notre-approche" className="link">Découvrir notre approche</Link>
             </p>
           </div>
-        </ScrollReveal>
+        </div>
       </section>
+
+      <RdvBand title="Votre Bilan Vision ZEISS">
+        <p>
+          Le Bilan Vision réalisé par votre opticien ne remplace pas une
+          consultation chez l&apos;ophtalmologiste lorsqu&apos;un suivi médical
+          est nécessaire.
+        </p>
+      </RdvBand>
     </>
   );
 }

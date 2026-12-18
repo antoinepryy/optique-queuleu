@@ -42,7 +42,7 @@ export default function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Gestion des cookies"
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-gray-200 bg-white p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] sm:p-6"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-line bg-white p-4 sm:p-6"
     >
       <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-relaxed text-foreground">
@@ -62,14 +62,14 @@ export default function ConsentBanner() {
           <button
             type="button"
             onClick={() => choose("denied")}
-            className="rounded-sm border border-gray-300 px-6 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-gray-50"
+            className="rounded-sm border border-[#8496a4] px-6 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-gray-50"
           >
             Refuser
           </button>
           <button
             type="button"
             onClick={() => choose("granted")}
-            className="rounded-sm bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+            className="rounded-sm bg-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
           >
             Accepter
           </button>

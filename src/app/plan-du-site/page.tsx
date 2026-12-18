@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
 import { articles } from "@/app/blog/articles-data";
 
 export const metadata: Metadata = {
@@ -59,27 +60,14 @@ export default function PlanDuSitePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero */}
-      <section className="bg-primary px-4 py-16 text-center text-white">
-        <div className="mx-auto max-w-3xl">
-          <nav className="mb-4 text-sm text-white/70">
-            <Link href="/" className="hover:text-white">
-              Accueil
-            </Link>{" "}
-            / Plan du site
-          </nav>
-          <h1 className="text-3xl font-bold tracking-wide sm:text-4xl">
-            PLAN DU SITE
-          </h1>
-        </div>
-      </section>
+      <PageHero title="Plan du site" crumbs={[{ label: "Accueil", href: "/" }, { label: "Plan du site" }]} />
 
       {/* Content */}
-      <section className="mx-auto max-w-4xl px-4 py-16">
+      <section className="mx-auto max-w-7xl px-6 py-14 sm:py-20 lg:px-8">
         <div className="grid gap-12 md:grid-cols-2">
           {sections.map((section) => (
             <div key={section.title}>
-              <h2 className="mb-4 text-lg font-bold uppercase tracking-wider text-primary">
+              <h2 className="mb-3 text-lg font-semibold text-ink">
                 {section.title}
               </h2>
               <ul className="space-y-2">
@@ -87,7 +75,7 @@ export default function PlanDuSitePage() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-foreground transition-colors hover:text-primary"
+                      className="text-foreground transition-colors underline-offset-4 hover:text-primary-dark hover:underline"
                     >
                       {link.label}
                     </Link>
@@ -99,14 +87,14 @@ export default function PlanDuSitePage() {
 
           {/* Blog */}
           <div>
-            <h2 className="mb-4 text-lg font-bold uppercase tracking-wider text-primary">
+            <h2 className="mb-3 text-lg font-semibold text-ink">
               Blog
             </h2>
             <ul className="space-y-2">
               <li>
                 <Link
                   href="/blog"
-                  className="font-medium text-foreground transition-colors hover:text-primary"
+                  className="font-medium text-foreground transition-colors underline-offset-4 hover:text-primary-dark hover:underline"
                 >
                   Tous les articles
                 </Link>
@@ -115,7 +103,7 @@ export default function PlanDuSitePage() {
                 <li key={article.slug}>
                   <Link
                     href={`/blog/${article.slug}`}
-                    className="text-foreground transition-colors hover:text-primary"
+                    className="text-foreground transition-colors underline-offset-4 hover:text-primary-dark hover:underline"
                   >
                     {article.title}
                   </Link>
@@ -126,14 +114,14 @@ export default function PlanDuSitePage() {
 
           {/* Informations légales */}
           <div>
-            <h2 className="mb-4 text-lg font-bold uppercase tracking-wider text-primary">
+            <h2 className="mb-3 text-lg font-semibold text-ink">
               Informations
             </h2>
             <ul className="space-y-2">
               <li>
                 <Link
                   href="/mentions-legales"
-                  className="text-foreground transition-colors hover:text-primary"
+                  className="text-foreground transition-colors underline-offset-4 hover:text-primary-dark hover:underline"
                 >
                   Mentions légales
                 </Link>

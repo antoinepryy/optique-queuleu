@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import SectionTitle from "@/components/SectionTitle";
-import ScrollReveal from "@/components/ScrollReveal";
+import PageHero from "@/components/PageHero";
+import RdvBand from "@/components/RdvBand";
 
 export const metadata: Metadata = {
   title: "Verres Optiques Metz | ZEISS, Essilor, Seiko | Optique Queuleu",
@@ -157,275 +157,103 @@ export default function VerresPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      {/* Hero Banner */}
-      <section className="relative flex h-64 items-center pt-20 sm:h-80" aria-label="Bannière verres optiques">
-        <Image
-          src="/images/verriers/bandeau-marque.webp"
-          alt="Verres optiques de qualité supérieure - ZEISS, Essilor, Seiko, Novacel - Optique Queuleu Metz"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <h1 className="text-3xl font-bold uppercase tracking-[0.12em] text-white sm:text-4xl sm:tracking-[0.15em] lg:text-5xl">
-            Verres Optiques Haut de Gamme
-          </h1>
-          <nav className="mt-4 text-sm text-white/70" aria-label="Fil d'Ariane">
-            <Link href="/" className="hover:text-white">
-              Accueil
-            </Link>
-            <span className="mx-2">&gt;</span>
-            <span className="text-white">Verres</span>
-          </nav>
-        </div>
-      </section>
+      <PageHero
+        title="Nos verres optiques à Metz"
+        intro="Quatre verriers, pour choisir selon votre vue, vos habitudes et vos besoins&nbsp;: ZEISS, Seiko, Essilor et Novacel Mega Optic."
+        crumbs={[{ label: "Accueil", href: "/" }, { label: "Verres" }]}
+        image={{ src: "/images/boutique/interieur-4.webp", alt: "Verres optiques et lentilles de précision" }}
+      />
 
-      {/* ZEISS */}
-      <section className="bg-white py-14 sm:py-20 lg:py-24" aria-labelledby="zeiss-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-start gap-10 sm:gap-16 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <h2 id="zeiss-heading" className="text-3xl font-bold text-foreground">
-                Verres ZEISS Metz : Innovation et Précision Optique
-              </h2>
-              <p className="mt-6 leading-relaxed text-muted-foreground">
-                Chez <Link href="/magasin" className="text-primary hover:underline">Optique Queuleu à Metz</Link>, notre priorité absolue est de vous offrir
-                une vision exceptionnelle et une expérience client inégalée.
-                C&apos;est pourquoi nous sommes ravis de vous annoncer notre
-                partenariat avec ZEISS, un leader mondial reconnu dans les verres optiques.
-              </p>
-              <div className="mt-8 space-y-6">
-                <div>
-                  <h3 className="text-lg font-semibold text-primary">
-                    Innovation et Expertise depuis 170 ans
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    ZEISS est à la pointe de l&apos;innovation depuis plus de
-                    170 ans. Leur engagement envers la recherche et le
-                    développement se traduit par des verres progressifs, unifocaux et
-                    spécialisés de haute technologie qui répondent aux besoins spécifiques
-                    de chaque porteur de lunettes.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-primary">
-                    Qualité et Précision Optique Inégalées
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Les verres ZEISS sont synonymes de précision et de qualité.
-                    Grâce à des technologies de pointe, ils offrent une clarté et
-                    une netteté inégalées, vous permettant de profiter d&apos;une
-                    vision parfaite dans toutes les situations.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-primary">
-                    Verres Sur Mesure et Personnalisation
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    ZEISS propose des solutions personnalisées adaptées à votre
-                    style de vie. Que vous ayez besoin de verres pour la
-                    conduite, le travail sur ordinateur, ou des activités en
-                    extérieur, nous avons les <Link href="/marques" className="text-primary hover:underline">produits optiques</Link> qu&apos;il vous faut.
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-            <ScrollReveal className="reveal-right">
-              <div className="flex items-center justify-center rounded-2xl bg-muted p-12">
-                <Image
-                  src="/images/verriers/zeiss.webp"
-                  alt="Logo ZEISS - Verres optiques haute précision disponibles chez Optique Queuleu Metz"
-                  width={300}
-                  height={150}
-                  className="h-auto w-full max-w-[300px] object-contain"
-                  loading="lazy"
-                />
-              </div>
-            </ScrollReveal>
+      <section aria-labelledby="zeiss-heading">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:py-20 lg:grid-cols-[4fr_8fr] lg:gap-16 lg:px-8">
+          <div>
+            <div className="flex h-24 items-center">
+              <Image src="/images/verriers/zeiss.webp" alt="Œil derrière un verre ZEISS" width={240} height={120} className="max-h-24 w-auto max-w-48 object-contain object-left" />
+            </div>
+            <h2 id="zeiss-heading" className="heading-2 mt-6">Verres ZEISS</h2>
+          </div>
+          <div className="max-w-[66ch] space-y-4 leading-relaxed text-muted-foreground [&_h3]:pt-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-ink">
+            <p>
+              ZEISS développe des verres progressifs, unifocaux et spécialisés depuis plus de 170 ans. <Link href="/magasin" className="link">Optique Queuleu</Link> est partenaire de la marque.
+            </p>
+            <h3>Précision optique</h3>
+            <p>
+              Les verres ZEISS offrent une grande clarté et une vision nette dans toutes les situations.
+            </p>
+            <h3>Verres sur mesure</h3>
+            <p>
+              ZEISS propose des verres adaptés à votre style de vie&nbsp;: conduite, travail sur ordinateur ou activités en extérieur. Nous les montons sur <Link href="/marques" className="link">la monture de votre choix</Link>.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Seiko */}
-      <section className="bg-muted py-14 sm:py-20 lg:py-24" aria-labelledby="seiko-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-start gap-10 sm:gap-16 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <h2 id="seiko-heading" className="text-3xl font-bold text-foreground">
-                Verres Seiko Metz : Progressifs Made in France
-              </h2>
-              <p className="mt-6 leading-relaxed text-muted-foreground">
-                Nos yeux subissent de plus en plus l&apos;exposition aux outils
-                digitaux et à la lumière bleue. C&apos;est pourquoi Seiko a décidé de repenser les
-                verres progressifs pour qu&apos;ils s&apos;adaptent au mieux à
-                nos styles de vie numériques. Il renforce son intérêt pour
-                l&apos;éco-responsabilité et la qualité de ses services, en
-                proposant des verres disponibles en fabrication française et en
-                obtenant la certification Origine France Garantie.
-              </p>
-              <h3 className="mt-6 text-lg font-semibold text-primary">
-                Garantie 3 ans et Qualité Japonaise
-              </h3>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                Il place la précision au c&oelig;ur de sa stratégie, c&apos;est
-                pourquoi il offre 3 ans de garantie sur tous les types de
-                verre*. Faire le choix Seiko, c&apos;est faire confiance aux 95%
-                des 3,5 millions de Français(es) ayant déjà adopté ces verres progressifs.
-              </p>
-              <p className="mt-4 text-xs text-muted-foreground">
-                *sous réserve de posséder la carte d&apos;authenticité.
-              </p>
-            </ScrollReveal>
-            <ScrollReveal className="reveal-right">
-              <div className="flex items-center justify-center rounded-2xl bg-white p-12">
-                <Image
-                  src="/images/marques/seiko.webp"
-                  alt="Logo Seiko - Verres progressifs Made in France Origine France Garantie - Optique Queuleu Metz"
-                  width={300}
-                  height={150}
-                  className="h-auto w-full max-w-[300px] object-contain"
-                  loading="lazy"
-                />
-              </div>
-            </ScrollReveal>
+      <section className="border-t border-line" aria-labelledby="seiko-heading">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:py-20 lg:grid-cols-[4fr_8fr] lg:gap-16 lg:px-8">
+          <div>
+            <div className="flex h-24 items-center">
+              <Image src="/images/marques/seiko.webp" alt="Seiko" width={240} height={120} className="max-h-24 w-auto max-w-48 object-contain object-left" />
+            </div>
+            <h2 id="seiko-heading" className="heading-2 mt-6">Verres Seiko</h2>
+          </div>
+          <div className="max-w-[66ch] space-y-4 leading-relaxed text-muted-foreground [&_h3]:pt-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-ink">
+            <p>
+              Nos yeux sont de plus en plus exposés aux écrans et à la lumière bleue. Seiko a repensé ses verres progressifs pour ces usages, et les propose en fabrication française, avec la certification Origine France Garantie.
+            </p>
+            <h3>Garantie 3 ans</h3>
+            <p>
+              Seiko offre 3 ans de garantie sur tous les types de verre*.
+            </p>
+            <p className="text-sm">*sous réserve de posséder la carte d&apos;authenticité.</p>
           </div>
         </div>
       </section>
 
-      {/* Essilor */}
-      <section className="bg-white py-14 sm:py-20 lg:py-24" aria-labelledby="essilor-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-start gap-10 sm:gap-16 lg:grid-cols-2">
-            <ScrollReveal className="reveal-left">
-              <div className="flex items-center justify-center rounded-2xl bg-muted p-12 lg:order-first">
-                <Image
-                  src="/images/verriers/essilor-logo.webp"
-                  alt="Logo Essilor - Leader mondial des verres optiques - Optique Queuleu Metz"
-                  width={300}
-                  height={150}
-                  className="h-auto w-full max-w-[300px] object-contain"
-                  loading="lazy"
-                />
-              </div>
-            </ScrollReveal>
-            <ScrollReveal className="reveal-right">
-              <h2 id="essilor-heading" className="text-3xl font-bold text-foreground">
-                Verres Essilor Metz : Leader Mondial de la Correction Visuelle
-              </h2>
-              <p className="mt-6 leading-relaxed text-muted-foreground">
-                Leader dans la production de verres par sa qualité et sa
-                technique constamment en avance sur son temps, Essilor est un
-                partenaire de choix pour la qualité de leurs verres. <Link href="/magasin" className="text-primary hover:underline">Optique
-                Queuleu</Link> est fier de vous faire découvrir ses spécificités.
-              </p>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                Faire le choix des solutions Essilor, ce n&apos;est pas
-                seulement choisir le leader mondial des verres de lunettes et verres progressifs.
-                C&apos;est aussi choisir les verres d&apos;une entreprise
-                engagée et porteuse d&apos;une mission : améliorer la vue pour
-                améliorer la vie. De notre département Recherche et
-                Développement, qui s&apos;évertue à améliorer la correction
-                visuelle et la protection de votre vue par ses innovations
-                constantes, aux services dédiés qui vous conseillent et vous
-                accompagnent jour après jour pour trouver la solution qui vous
-                conviendra le mieux&hellip; C&apos;est le tout Essilor qui
-                s&apos;engage en faveur de votre santé visuelle.
-              </p>
-            </ScrollReveal>
+      <section className="border-t border-line" aria-labelledby="essilor-heading">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:py-20 lg:grid-cols-[4fr_8fr] lg:gap-16 lg:px-8">
+          <div>
+            <div className="flex h-24 items-center">
+              <Image src="/images/verriers/essilor-logo.webp" alt="Essilor" width={240} height={120} className="max-h-24 w-auto max-w-48 object-contain object-left" />
+            </div>
+            <h2 id="essilor-heading" className="heading-2 mt-6">Verres Essilor</h2>
+          </div>
+          <div className="max-w-[66ch] space-y-4 leading-relaxed text-muted-foreground [&_h3]:pt-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-ink">
+            <p>
+              Essilor est le leader mondial des verres de lunettes et des verres progressifs. Sa mission&nbsp;: améliorer la vue pour améliorer la vie.
+            </p>
+            <p>
+              Son département recherche et développement fait évoluer en continu la correction visuelle et la protection de la vue.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Novacel Mega Optic */}
-      <section className="bg-muted py-14 sm:py-20 lg:py-24" aria-labelledby="novacel-heading">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <ScrollReveal className="reveal-scale">
-            <div className="mx-auto max-w-3xl text-center">
-              <h2 id="novacel-heading" className="text-3xl font-bold text-foreground">
-                Verres Novacel Mega Optic : Éco-Responsabilité et Innovation
-              </h2>
-              <p className="mt-6 leading-relaxed text-muted-foreground">
-                Mega Optic, c&apos;est avant tout une entreprise à taille humaine,
-                qui place les valeurs de simplicité, de convivialité et de
-                disponibilité au c&oelig;ur de son travail. En plus de proposer
-                des verres qualitatifs, il dispose de la norme ISO 14001,
-                témoignant d&apos;un engagement en faveur de l&apos;environnement
-                et d&apos;actes d&apos;amélioration concernant celui-ci.
-              </p>
-              <h3 className="mt-6 text-lg font-semibold text-primary">
-                Premier Verrier à Proposer un Matériau Recyclable à l&apos;Infini
-              </h3>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                Parce que la qualité de la vue est primordiale, il était important
-                pour nous de choisir un partenaire sérieux et fiable, tel que Mega
-                Optic. Avec plus de 17 verres différents, il devient un
-                laboratoire innovant dans la filière optique, et le premier à
-                proposer un matériau recyclable à l&apos;infini.
-              </p>
-              <p className="mt-8">
-                <Link
-                  href="/contact"
-                  className="inline-block rounded-lg bg-primary px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
-                >
-                  Prendre rendez-vous pour vos verres
-                </Link>
-              </p>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Internal Links Section for SEO */}
-      <section className="bg-white py-16" aria-label="Nos services optiques">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-lg border border-muted p-6 transition-shadow hover:shadow-lg">
-              <h3 className="text-lg font-semibold text-foreground">
-                Nos Montures et Marques
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Découvrez notre sélection de 50 marques de lunettes haut de gamme pour accompagner vos verres.
-              </p>
-              <Link
-                href="/marques"
-                className="mt-4 inline-block text-sm font-semibold text-primary hover:underline"
-              >
-                Voir nos marques →
-              </Link>
-            </div>
-            <div className="rounded-lg border border-muted p-6 transition-shadow hover:shadow-lg">
-              <h3 className="text-lg font-semibold text-foreground">
-                Notre Magasin à Metz
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Visitez notre magasin pour un essayage personnalisé et des conseils d&apos;experts.
-              </p>
-              <Link
-                href="/magasin"
-                className="mt-4 inline-block text-sm font-semibold text-primary hover:underline"
-              >
-                En savoir plus →
-              </Link>
-            </div>
-            <div className="rounded-lg border border-muted p-6 transition-shadow hover:shadow-lg">
-              <h3 className="text-lg font-semibold text-foreground">
-                Lentilles de Contact
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Nous proposons également des lentilles de contact adaptées à votre vue.
-              </p>
-              <Link
-                href="/lentilles"
-                className="mt-4 inline-block text-sm font-semibold text-primary hover:underline"
-              >
-                Découvrir nos lentilles →
-              </Link>
-            </div>
+      <section className="border-t border-line" aria-labelledby="novacel-heading">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:py-20 lg:grid-cols-[4fr_8fr] lg:gap-16 lg:px-8">
+          <h2 id="novacel-heading" className="heading-2">Verres Novacel Mega Optic</h2>
+          <div className="max-w-[66ch] space-y-4 leading-relaxed text-muted-foreground [&_h3]:pt-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-ink">
+            <p>
+              Mega Optic est une entreprise à taille humaine, simple et
+              disponible. Elle est certifiée ISO 14001, la norme de management
+              environnemental, et propose plus de 17 verres différents.
+            </p>
+            <h3>Un matériau recyclable à l&apos;infini</h3>
+            <p>
+              Mega Optic est le premier verrier à proposer un matériau
+              recyclable à l&apos;infini.
+            </p>
           </div>
         </div>
       </section>
+
+      <RdvBand title="Trouvons les verres qu'il vous faut">
+        <p>
+          Venez avec votre ordonnance, ou commencez par un{" "}
+          <Link href="/bilan-vision-zeiss">Bilan Vision</Link>. Nous avons aussi{" "}
+          <Link href="/marques">plus de 50 marques de montures</Link> et des{" "}
+          <Link href="/lentilles">lentilles de contact</Link>.
+        </p>
+      </RdvBand>
     </>
   );
 }

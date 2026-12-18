@@ -87,23 +87,8 @@ export default function LentillesForm() {
 
   if (isSubmitted) {
     return (
-      <div className="py-8 text-center">
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-          <svg
-            className="h-8 w-8 text-green-600"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M5 13l4 4L19 7"
-            />
-          </svg>
-        </div>
-        <h3 className="mb-4 text-2xl font-bold text-foreground">
+      <div className="py-8">
+        <h3 className="mb-4 text-2xl font-semibold text-foreground">
           Pré-commande envoyée
         </h3>
         <p className="text-muted-foreground">
@@ -111,7 +96,7 @@ export default function LentillesForm() {
           la disponibilité et le retrait en magasin.
         </p>
         <p className="mt-4 text-sm text-muted-foreground">
-          Besoin urgent ?{" "}
+          Besoin urgent&nbsp;?{" "}
           <a
             href="tel:+33387373036"
             className="font-semibold text-primary hover:underline"
@@ -127,7 +112,7 @@ export default function LentillesForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
         <p
-          className="rounded-lg bg-red-50 p-4 text-sm font-medium text-red-700"
+          className="rounded-sm bg-red-50 p-4 text-sm font-medium text-red-700"
           role="alert"
         >
           {error}
@@ -136,7 +121,7 @@ export default function LentillesForm() {
 
       {/* Coordonnées */}
       <fieldset>
-        <legend className="text-sm font-semibold uppercase tracking-wider text-accent">
+        <legend className="text-lg font-semibold text-ink">
           Vos coordonnées
         </legend>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -154,7 +139,7 @@ export default function LentillesForm() {
               required
               value={form.name}
               onChange={handleChange}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-4 py-3 text-base text-foreground focus:border-primary"
             />
           </div>
           <div>
@@ -171,7 +156,7 @@ export default function LentillesForm() {
               required
               value={form.phone}
               onChange={handleChange}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-4 py-3 text-base text-foreground focus:border-primary"
             />
           </div>
         </div>
@@ -189,14 +174,14 @@ export default function LentillesForm() {
             required
             value={form.email}
             onChange={handleChange}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+            className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-4 py-3 text-base text-foreground focus:border-primary"
           />
         </div>
       </fieldset>
 
       {/* Lentilles */}
       <fieldset>
-        <legend className="text-sm font-semibold uppercase tracking-wider text-accent">
+        <legend className="text-lg font-semibold text-ink">
           Vos lentilles
         </legend>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -214,7 +199,7 @@ export default function LentillesForm() {
               placeholder="ex: Alcon, CooperVision..."
               value={form.marque}
               onChange={handleChange}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary"
             />
           </div>
           <div>
@@ -231,7 +216,7 @@ export default function LentillesForm() {
               placeholder="ex: Dailies Total 1, Biofinity..."
               value={form.produit}
               onChange={handleChange}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary"
             />
           </div>
         </div>
@@ -250,7 +235,7 @@ export default function LentillesForm() {
               placeholder="ex: -2.50"
               value={form.correctionOD}
               onChange={handleChange}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary"
             />
           </div>
           <div>
@@ -267,7 +252,7 @@ export default function LentillesForm() {
               placeholder="ex: -3.00"
               value={form.correctionOG}
               onChange={handleChange}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary"
             />
           </div>
           <div>
@@ -282,7 +267,7 @@ export default function LentillesForm() {
               name="quantite"
               value={form.quantite}
               onChange={handleChange}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-4 py-3 text-base text-foreground focus:border-primary"
             >
               <option>1 boîte</option>
               <option>2 boîtes</option>
@@ -309,7 +294,7 @@ export default function LentillesForm() {
           value={form.commentaire}
           onChange={handleChange}
           placeholder="Informations complémentaires, question..."
-          className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className="mt-1 block w-full rounded-sm border border-[#8496a4] bg-white px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary"
         />
       </div>
 
@@ -339,7 +324,7 @@ export default function LentillesForm() {
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full rounded-sm bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light disabled:opacity-50 sm:w-auto"
+        className="w-full btn btn-primary sm:w-auto"
       >
         {isLoading ? "Envoi en cours..." : "Pré-commander mes lentilles"}
       </button>

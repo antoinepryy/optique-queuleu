@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Mentions Legales | Optique Queuleu",
@@ -41,40 +42,22 @@ export default function MentionsLegalesPage() {
       />
 
       {/* Hero */}
-      <section className="relative flex h-48 items-center bg-primary pt-20 sm:h-56">
-        <div className="relative mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <h1 className="text-3xl font-bold uppercase tracking-[0.15em] text-white sm:text-4xl">
-            Mentions l&eacute;gales
-          </h1>
-          <nav
-            className="mt-4 text-sm text-white/70"
-            aria-label="Fil d'Ariane"
-          >
-            <Link href="/" className="hover:text-white">
-              Accueil
-            </Link>
-            <span className="mx-2" aria-hidden="true">
-              &gt;
-            </span>
-            <span className="text-white">Mentions l&eacute;gales</span>
-          </nav>
-        </div>
-      </section>
+      <PageHero title="Mentions légales" crumbs={[{ label: "Accueil", href: "/" }, { label: "Mentions légales" }]} />
 
       {/* Content */}
       <section className="bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl px-6 lg:px-8">
           {/* ---------------------------------------------------------------- */}
           {/* 1. Editeur du site */}
           {/* ---------------------------------------------------------------- */}
           <article aria-labelledby="editeur-heading">
             <h2
               id="editeur-heading"
-              className="text-2xl font-bold uppercase tracking-wider text-primary"
+              className="text-2xl font-semibold tracking-tight text-ink"
             >
               1. &Eacute;diteur du site
             </h2>
-            <div className="mt-6 space-y-1 text-sm leading-relaxed text-foreground">
+            <div className="mt-6 space-y-1 leading-relaxed text-foreground">
               <p>
                 Le site{" "}
                 <strong className="text-primary">
@@ -127,7 +110,7 @@ export default function MentionsLegalesPage() {
                   <strong>T&eacute;l&eacute;phone&nbsp;:</strong>{" "}
                   <a
                     href="tel:+33387373036"
-                    className="text-primary hover:underline"
+                    className="text-primary-dark underline underline-offset-4"
                   >
                     03 87 37 30 36
                   </a>
@@ -136,7 +119,7 @@ export default function MentionsLegalesPage() {
                   <strong>Email&nbsp;:</strong>{" "}
                   <a
                     href="mailto:optique.queuleu@orange.fr"
-                    className="text-primary hover:underline"
+                    className="text-primary-dark underline underline-offset-4"
                   >
                     optique.queuleu@orange.fr
                   </a>
@@ -145,7 +128,7 @@ export default function MentionsLegalesPage() {
             </div>
           </article>
 
-          <hr className="my-12 border-gray-200" />
+          <hr className="my-12 border-line" />
 
           {/* ---------------------------------------------------------------- */}
           {/* 2. Hebergeur */}
@@ -153,11 +136,11 @@ export default function MentionsLegalesPage() {
           <article aria-labelledby="hebergeur-heading">
             <h2
               id="hebergeur-heading"
-              className="text-2xl font-bold uppercase tracking-wider text-primary"
+              className="text-2xl font-semibold tracking-tight text-ink"
             >
               2. H&eacute;bergeur
             </h2>
-            <div className="mt-6 space-y-1 text-sm leading-relaxed text-foreground">
+            <div className="mt-6 space-y-1 leading-relaxed text-foreground">
               <p>Le site est h&eacute;berg&eacute; par&nbsp;:</p>
               <ul className="mt-4 list-none space-y-2 pl-0">
                 <li>
@@ -173,7 +156,7 @@ export default function MentionsLegalesPage() {
                     href="https://vercel.com/contact"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:underline"
+                    className="text-primary-dark underline underline-offset-4"
                   >
                     vercel.com/contact
                   </a>
@@ -184,7 +167,7 @@ export default function MentionsLegalesPage() {
                     href="https://vercel.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:underline"
+                    className="text-primary-dark underline underline-offset-4"
                   >
                     https://vercel.com
                   </a>
@@ -193,7 +176,7 @@ export default function MentionsLegalesPage() {
             </div>
           </article>
 
-          <hr className="my-12 border-gray-200" />
+          <hr className="my-12 border-line" />
 
           {/* ---------------------------------------------------------------- */}
           {/* 3. Directeur de la publication */}
@@ -201,11 +184,11 @@ export default function MentionsLegalesPage() {
           <article aria-labelledby="directeur-heading">
             <h2
               id="directeur-heading"
-              className="text-2xl font-bold uppercase tracking-wider text-primary"
+              className="text-2xl font-semibold tracking-tight text-ink"
             >
               3. Directeur de la publication
             </h2>
-            <div className="mt-6 text-sm leading-relaxed text-foreground">
+            <div className="mt-6 leading-relaxed text-foreground">
               <p>
                 Le directeur de la publication est{" "}
                 <strong>Romain FILIPETTO</strong>, en qualit&eacute; de
@@ -215,7 +198,7 @@ export default function MentionsLegalesPage() {
             </div>
           </article>
 
-          <hr className="my-12 border-gray-200" />
+          <hr className="my-12 border-line" />
 
           {/* ---------------------------------------------------------------- */}
           {/* 4. Propriete intellectuelle */}
@@ -223,11 +206,11 @@ export default function MentionsLegalesPage() {
           <article aria-labelledby="propriete-heading">
             <h2
               id="propriete-heading"
-              className="text-2xl font-bold uppercase tracking-wider text-primary"
+              className="text-2xl font-semibold tracking-tight text-ink"
             >
               4. Propri&eacute;t&eacute; intellectuelle
             </h2>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-foreground">
+            <div className="mt-6 space-y-4 leading-relaxed text-foreground">
               <p>
                 L&apos;ensemble du contenu du site www.optiquequeuleu.com
                 (textes, images, vid&eacute;os, logos, ic&ocirc;nes, sons,
@@ -256,7 +239,7 @@ export default function MentionsLegalesPage() {
             </div>
           </article>
 
-          <hr className="my-12 border-gray-200" />
+          <hr className="my-12 border-line" />
 
           {/* ---------------------------------------------------------------- */}
           {/* 5. Protection des donnees personnelles (RGPD) */}
@@ -264,11 +247,11 @@ export default function MentionsLegalesPage() {
           <article aria-labelledby="rgpd-heading">
             <h2
               id="rgpd-heading"
-              className="text-2xl font-bold uppercase tracking-wider text-primary"
+              className="text-2xl font-semibold tracking-tight text-ink"
             >
               5. Protection des donn&eacute;es personnelles
             </h2>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-foreground">
+            <div className="mt-6 space-y-4 leading-relaxed text-foreground">
               <p>
                 Conform&eacute;ment au R&egrave;glement G&eacute;n&eacute;ral
                 sur la Protection des Donn&eacute;es (RGPD &ndash;
@@ -339,7 +322,7 @@ export default function MentionsLegalesPage() {
                   href="https://www.emailjs.com/legal/privacy-policy/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-primary-dark underline underline-offset-4"
                 >
                   politique de confidentialit&eacute; EmailJS
                 </a>
@@ -385,7 +368,7 @@ export default function MentionsLegalesPage() {
                 email &agrave;{" "}
                 <a
                   href="mailto:optique.queuleu@orange.fr"
-                  className="text-primary hover:underline"
+                  className="text-primary-dark underline underline-offset-4"
                 >
                   optique.queuleu@orange.fr
                 </a>{" "}
@@ -398,7 +381,7 @@ export default function MentionsLegalesPage() {
                   href="https://www.cnil.fr"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-primary-dark underline underline-offset-4"
                 >
                   Commission Nationale de l&apos;Informatique et des
                   Libert&eacute;s (CNIL)
@@ -408,7 +391,7 @@ export default function MentionsLegalesPage() {
             </div>
           </article>
 
-          <hr className="my-12 border-gray-200" />
+          <hr className="my-12 border-line" />
 
           {/* ---------------------------------------------------------------- */}
           {/* 6. Cookies */}
@@ -416,11 +399,11 @@ export default function MentionsLegalesPage() {
           <article aria-labelledby="cookies-heading">
             <h2
               id="cookies-heading"
-              className="text-2xl font-bold uppercase tracking-wider text-primary"
+              className="text-2xl font-semibold tracking-tight text-ink"
             >
               6. Cookies
             </h2>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-foreground">
+            <div className="mt-6 space-y-4 leading-relaxed text-foreground">
               <p>
                 Le site www.optiquequeuleu.com peut utiliser des cookies
                 techniques n&eacute;cessaires &agrave; son bon fonctionnement.
@@ -443,7 +426,7 @@ export default function MentionsLegalesPage() {
                   href="https://www.facebook.com/privacy/policy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-primary-dark underline underline-offset-4"
                 >
                   politique de confidentialit&eacute; de Meta
                 </a>
@@ -459,7 +442,7 @@ export default function MentionsLegalesPage() {
                   href="https://policies.google.com/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="text-primary-dark underline underline-offset-4"
                 >
                   politique de confidentialit&eacute; de Google
                 </a>
@@ -486,7 +469,7 @@ export default function MentionsLegalesPage() {
             </div>
           </article>
 
-          <hr className="my-12 border-gray-200" />
+          <hr className="my-12 border-line" />
 
           {/* ---------------------------------------------------------------- */}
           {/* 7. Limitation de responsabilite */}
@@ -494,11 +477,11 @@ export default function MentionsLegalesPage() {
           <article aria-labelledby="responsabilite-heading">
             <h2
               id="responsabilite-heading"
-              className="text-2xl font-bold uppercase tracking-wider text-primary"
+              className="text-2xl font-semibold tracking-tight text-ink"
             >
               7. Limitation de responsabilit&eacute;
             </h2>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-foreground">
+            <div className="mt-6 space-y-4 leading-relaxed text-foreground">
               <p>
                 La soci&eacute;t&eacute; OPTIQUE QUEULEU 2.0 s&apos;efforce
                 d&apos;assurer l&apos;exactitude et la mise &agrave; jour des
@@ -523,7 +506,7 @@ export default function MentionsLegalesPage() {
             </div>
           </article>
 
-          <hr className="my-12 border-gray-200" />
+          <hr className="my-12 border-line" />
 
           {/* ---------------------------------------------------------------- */}
           {/* 8. Droit applicable */}
@@ -531,11 +514,11 @@ export default function MentionsLegalesPage() {
           <article aria-labelledby="droit-heading">
             <h2
               id="droit-heading"
-              className="text-2xl font-bold uppercase tracking-wider text-primary"
+              className="text-2xl font-semibold tracking-tight text-ink"
             >
               8. Droit applicable
             </h2>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-foreground">
+            <div className="mt-6 space-y-4 leading-relaxed text-foreground">
               <p>
                 Les pr&eacute;sentes mentions l&eacute;gales sont r&eacute;gies
                 par le droit fran&ccedil;ais. En cas de litige, les tribunaux
@@ -544,7 +527,7 @@ export default function MentionsLegalesPage() {
             </div>
           </article>
 
-          <hr className="my-12 border-gray-200" />
+          <hr className="my-12 border-line" />
 
           {/* ---------------------------------------------------------------- */}
           {/* 9. Credits */}
@@ -552,11 +535,11 @@ export default function MentionsLegalesPage() {
           <article aria-labelledby="credits-heading">
             <h2
               id="credits-heading"
-              className="text-2xl font-bold uppercase tracking-wider text-primary"
+              className="text-2xl font-semibold tracking-tight text-ink"
             >
               9. Cr&eacute;dits
             </h2>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-foreground">
+            <div className="mt-6 space-y-4 leading-relaxed text-foreground">
               <p>
                 <strong>Conception et d&eacute;veloppement du site&nbsp;:</strong>{" "}
                 OPTIQUE QUEULEU 2.0
@@ -575,7 +558,7 @@ export default function MentionsLegalesPage() {
             </p>
             <Link
               href="/contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-sm bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-light"
+              className="mt-6 inline-flex items-center gap-2 rounded-sm bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
             >
               Nous contacter
             </Link>
