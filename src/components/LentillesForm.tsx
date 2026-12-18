@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import emailjs from "emailjs-com";
+import FormConfirmation from "@/components/FormConfirmation";
+import FormError from "@/components/FormError";
 import { trackConversion } from "@/lib/gtag";
 import { trackMetaEvent } from "@/lib/meta";
 
@@ -87,38 +89,15 @@ export default function LentillesForm() {
 
   if (isSubmitted) {
     return (
-      <div className="py-8">
-        <h3 className="mb-4 text-2xl font-semibold text-foreground">
-          Pré-commande envoyée
-        </h3>
-        <p className="text-muted-foreground">
-          Nous préparons votre commande et vous recontacterons pour confirmer
-          la disponibilité et le retrait en magasin.
-        </p>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Besoin urgent&nbsp;?{" "}
-          <a
-            href="tel:+33387373036"
-            className="font-semibold text-primary hover:underline"
-          >
-            03 87 37 30 36
-          </a>
-        </p>
-      </div>
+      <FormConfirmation title="Pré-commande envoyée">
+        Nous préparons votre commande et vous recontacterons pour confirmer la
+        disponibilité et le retrait en magasin.
+      </FormConfirmation>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {error && (
-        <p
-          className="rounded-sm bg-red-50 p-4 text-sm font-medium text-red-700"
-          role="alert"
-        >
-          {error}
-        </p>
-      )}
-
       {/* Coordonnées */}
       <fieldset>
         <legend className="text-lg font-semibold text-ink">
@@ -320,6 +299,8 @@ export default function LentillesForm() {
           .
         </label>
       </div>
+
+      {error && <FormError>{error}</FormError>}
 
       <button
         type="submit"

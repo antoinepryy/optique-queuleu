@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import emailjs from "emailjs-com";
+import FormConfirmation from "@/components/FormConfirmation";
+import FormError from "@/components/FormError";
 import { trackConversion } from "@/lib/gtag";
 import { trackMetaEvent } from "@/lib/meta";
 
@@ -67,38 +69,15 @@ export default function ContactForm({ brand }: { brand?: string }) {
 
   if (isSubmitted) {
     return (
-      <div className="py-8">
-        <h3 className="mb-4 text-2xl font-semibold text-foreground">
-          Message envoyé&nbsp;!
-        </h3>
-        <p className="text-muted-foreground">
-          Merci pour votre message. Nous vous recontacterons dans les plus brefs
-          délais.
-        </p>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Besoin urgent&nbsp;?{" "}
-          <a
-            href="tel:+33387373036"
-            className="font-semibold text-primary hover:underline"
-          >
-            03 87 37 30 36
-          </a>
-        </p>
-      </div>
+      <FormConfirmation title={"Message envoyé\u00a0!"}>
+        Merci pour votre message. Nous vous recontacterons dans les plus brefs
+        délais.
+      </FormConfirmation>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-      {error && (
-        <p
-          className="rounded-sm bg-red-50 p-4 text-sm font-medium text-red-700"
-          role="alert"
-        >
-          {error}
-        </p>
-      )}
-
       <div className="grid grid-cols-2 gap-3 sm:gap-6">
         <div>
           <label
@@ -189,6 +168,8 @@ export default function ContactForm({ brand }: { brand?: string }) {
           la relation commerciale qui peut en découler, conformément au RGPD.
         </label>
       </div>
+
+      {error && <FormError>{error}</FormError>}
 
       <button
         type="submit"
