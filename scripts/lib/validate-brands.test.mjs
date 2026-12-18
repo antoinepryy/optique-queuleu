@@ -84,6 +84,22 @@ test("signale une image de galerie introuvable et un alt manquant", () => {
   assert.match(errors[1], /alt manquant/);
 });
 
+test("accepte un modèle sans photo mais vérifie le fichier et le texte alternatif si présent", () => {
+  const details = {
+    persol: {
+      slug: "persol", tagline: "x", story: ["x"], sources: ["https://www.persol.com/"],
+      models: [
+        { name: "714" },
+        { name: "649 Original", image: { src: "/images/modeles/absent.webp", alt: "   " } },
+      ],
+    },
+  };
+  const errors = validateBrandDetails({ brands, details, imageExists: ok });
+  assert.equal(errors.length, 2);
+  assert.match(errors[0], /introuvable.*absent.webp/);
+  assert.match(errors[1], /alt manquant.*absent.webp/);
+});
+
 test("signale une image de brands-data introuvable", () => {
   const brandsKo = [{ slug: "gucci", image: "/images/marques/absent.webp", heroImage: null }];
   const errors = validateBrandDetails({ brands: brandsKo, details: {}, imageExists: ok });

@@ -7,6 +7,7 @@ import { getBrandDetail } from "../brands-details";
 import BrandContactSection from "./BrandContactSection";
 import BrandGallery from "./BrandGallery";
 import BrandHero from "./BrandHero";
+import BrandModels from "./BrandModels";
 import BrandSignature from "./BrandSignature";
 import BrandSpecsTable from "./BrandSpecsTable";
 import RelatedBrands from "./RelatedBrands";
@@ -27,8 +28,10 @@ export async function generateMetadata({
     return { title: "Marque introuvable" };
   }
 
-  const title = `${brand.name} | Lunettes ${brand.french ? "françaises" : brand.country} à Metz`;
+  const seo = getBrandDetail(slug)?.seo;
+  const title = seo?.title ?? `${brand.name} | Lunettes ${brand.french ? "françaises" : brand.country} à Metz`;
   const description =
+    seo?.description ||
     brand.description?.slice(0, 155) ||
     `Découvrez les lunettes ${brand.name} chez Optique Queuleu à Metz. ${brand.french ? "Créateur français." : `Marque ${brand.country}.`}`;
 
@@ -77,6 +80,7 @@ export default async function BrandPage({
   }
 
   const detail = getBrandDetail(brand.slug);
+  const Tagline = detail?.models?.length ? "h2" : "p";
 
   const relatedBrands = brands
     .filter(
@@ -138,9 +142,25 @@ export default async function BrandPage({
     brand: { "@id": brandId },
   };
 
+  const models = detail?.models;
+  const modelList = models?.length
+    ? {
+        "@type": "ItemList",
+        "@id": `${site}/marques/${brand.slug}#modeles`,
+        name: `Modèles emblématiques de ${brand.name}`,
+        itemListOrder: "https://schema.org/ItemListUnordered",
+        itemListElement: models.map(({ name, description, image }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name,
+          description,
+          image: image ? `${site}${image.src}` : undefined,
+        })),
+      }
+    : null;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [brandNode, localBusinessNode],
+    "@graph": [brandNode, localBusinessNode, ...(modelList ? [modelList] : [])],
   };
 
   return (
@@ -174,16 +194,16 @@ export default async function BrandPage({
               </div>
 
               {detail?.tagline && (
-                <p
+                <Tagline
                   data-testid="brand-tagline"
                   className="mt-8 text-xl font-medium leading-snug text-foreground sm:text-2xl"
                 >
-                  {detail.tagline}
-                </p>
+                  {detail.tagline.replace(/ +([?!:])/g, "\u00a0$1")}
+                </Tagline>
               )}
 
               {detail?.story?.length ? (
-                <div className="mt-6 space-y-5">
+                <div data-testid="brand-story" className="mt-6 space-y-5">
                   {detail.story.map((paragraph, index) => (
                     <p
                       key={index}
@@ -200,6 +220,8 @@ export default async function BrandPage({
                   </p>
                 )
               )}
+
+              {models?.length ? <BrandModels models={models} /> : null}
 
               {brand.whyChosen ? (
                 <div

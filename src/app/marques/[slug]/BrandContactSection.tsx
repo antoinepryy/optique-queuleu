@@ -13,7 +13,7 @@ export default function BrandContactSection({ brandName }: { brandName: string }
               Essayer en boutique
             </span>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Une question sur {brandName} ?
+              Une question sur {brandName}{"\u00a0?"}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
               Dites-nous ce que vous cherchez : nous vérifions la disponibilité du
