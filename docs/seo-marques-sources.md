@@ -55,9 +55,8 @@ La maison italienne permet de couvrir les recherches de solaires de luxe par for
 
 - Guccio Gucci, ouverture de la première boutique à Florence en 1921 et origines dans la maroquinerie. <https://www.kering.com/en/houses/fashion-and-leather-goods/gucci/>
 - Kering Eyewear : appartenance à Kering, travail de l’acétate et du logo sur les branches, formes de la collection printemps-été 2026. <https://www.keringeyewear.com/en/brands/gucci>
-- GG1680S et GG0748S dans la sélection « Best Sellers » du revendeur SmartBuyGlasses. <https://www.smartbuyglasses.com/designer-sunglasses/Gucci/top-100>
-- GG1680S 004 : œil de chat, écaille et verres bruns. <https://www.smartbuyglasses.com/designer-sunglasses/Gucci/Gucci-GG1680S-004-682213.html>
-- GG0748S 001 : forme carrée cerclée, monture noire et verres gris. <https://www.smartbuyglasses.com/designer-sunglasses/Gucci/Gucci-GG0748S-001-524059.html>
+- GG2215S, « Lunettes de soleil ovales » (style A000Q0 J0740 1012) : acétate noir, mors traversant sur les branches et verres gris. <https://www.gucci.com/fr/fr/pr/women/accessories-for-women/eyewear-for-women/sunglasses-for-women/oval-frame-sunglasses-p-A000Q0J07401012>
+- GG1220S, « Lunettes de soleil à monture aviateur » (style 706707 I3331 8037) : métal doré, bande en émail et détail GG sur les branches, verres Guccissima verts dégradés. <https://www.gucci.com/fr/fr/pr/men/accessories-for-men/eyewear-for-men/sunglasses-for-men/aviator-frame-sunglasses-p-706707I33318037>
 - GG1808S : référence 889652528502, mention « Best seller » chez Sunglass Hut aux États-Unis. <https://www.sunglasshut.com/us/gucci/gc002368-889652528502>
 - GG1808S 003 : même référence chez Vision Direct, forme rectangulaire sans cerclage, métal doré et verres gris. <https://www.visiondirect.com.au/designer-sunglasses/Gucci/Gucci-GG1808S-003-711403.html>
 
@@ -95,6 +94,6 @@ Les liens « fichier » pointent vers les originaux des fiches officielles, avan
 
 ### Gucci
 
-- GG1680S : texte seul, référence exacte non retrouvée sur gucci.com.
-- GG0748S : texte seul, référence exacte non retrouvée sur gucci.com.
+- GG2215S, noir à verres gris : [fiche](https://www.gucci.com/fr/fr/pr/women/accessories-for-women/eyewear-for-women/sunglasses-for-women/oval-frame-sunglasses-p-A000Q0J07401012) · [fichier](https://media.gucci.com/style/DarkGray_Center_0_0_1200x1200/1777567544/A000Q0_J0740_1012_004_100_0000_Light-lunettes-de-soleil-ovales.jpg).
+- GG1220S, doré à verres verts dégradés : [fiche](https://www.gucci.com/fr/fr/pr/men/accessories-for-men/eyewear-for-men/sunglasses-for-men/aviator-frame-sunglasses-p-706707I33318037) · [fichier](https://media.gucci.com/style/DarkGray_Center_0_0_1200x1200/1792396820/706707_I3331_8037_004_100_0000_Light-lunettes-de-soleil-a-monture-aviateur.jpg).
 - GG1808S, doré à verres gris : [fiche](https://www.gucci.com/ie/en_gb/pr/men/accessories-for-men/eyewear-for-men/sunglasses-for-men/square-and-rectangle-sunglasses-for-men/rectangular-frame-sunglasses-p-819549I33308012) · [fichier](https://media.gucci.com/style/DarkGray_Center_0_0_1200x1200/1792398625/819549_I3330_8012_004_100_0000_Light-rectangular-frame-sunglasses.jpg).
