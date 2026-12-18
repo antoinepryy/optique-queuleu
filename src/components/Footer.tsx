@@ -10,17 +10,14 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Col 1: Logo + phone + social */}
           <div>
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" className="inline-block">
               <Image
-                src="/images/logo/optique-queuleu.svg"
+                src="/images/logo/optique-queuleu-compact.svg"
                 alt="Optique Queuleu"
-                width={60}
-                height={36}
-                className="h-9 w-auto"
+                width={95}
+                height={52}
+                className="h-[52px] w-[95px]"
               />
-              <span className="text-lg font-semibold text-ink">
-                Optique Queuleu
-              </span>
             </Link>
             <a
               href="tel:+33387373036"

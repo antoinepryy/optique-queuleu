@@ -166,20 +166,20 @@ export default function Header() {
     >
       <nav
         aria-label="Navigation principale"
-        className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8"
+        className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 lg:px-8"
       >
         <Link href="/" className="relative block">
           <Image
-            src="/images/logo/optique-queuleu.svg"
+            src="/images/logo/optique-queuleu-compact.svg"
             alt="Optique Queuleu"
-            width={73}
-            height={44}
-            className="h-11 w-auto"
+            width={95}
+            height={52}
+            className="h-[52px] w-[95px]"
           />
         </Link>
 
         {/* Desktop nav */}
-        <div ref={desktopNavRef} className="hidden lg:flex lg:items-center lg:gap-5 xl:gap-8">
+        <div ref={desktopNavRef} className="hidden lg:flex lg:items-center lg:gap-4 xl:gap-8">
           {mainNavigation.map((entry) => {
             if (!isGroup(entry)) {
               return (
