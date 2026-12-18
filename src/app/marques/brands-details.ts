@@ -107,21 +107,29 @@ export const brandDetails: Record<string, BrandDetail> = {
     slug: "gucci",
     seo: {
       title: "Lunettes de soleil Gucci à Metz",
-      description: "Œil de chat écaille, carré noir ou rectangle sans cerclage : comparez trois solaires Gucci avant votre visite chez Optique Queuleu à Metz.",
+      description: "Ovale en acétate noir, aviateur en métal doré ou rectangle sans cerclage : comparez trois solaires Gucci avant votre visite chez Optique Queuleu à Metz.",
     },
     tagline: "Comment reconnaître une monture Gucci de profil ?",
     story: [
       "En 1921, Guccio Gucci ouvre sa première boutique à Florence. La maison italienne se fait connaître par ses articles de maroquinerie. Sur ses lunettes, c’est souvent en tournant la tête qu’on aperçoit la signature de la maison.",
-      "Sur certaines solaires, les lettres du logo en métal se lisent à la verticale. Sur les lunettes de vue en œil de chat de la collection printemps-été 2026, le logo se détache en relief sur les deux branches. Pour choisir vos lunettes de soleil Gucci à Metz, comparez le profil de la monture autant que sa forme de face.",
+      "Sur certaines solaires, les lettres du logo en métal se lisent à la verticale. Sur les branches de la GG1220S, les deux G de Gucci côtoient une bande en émail. Pour choisir vos lunettes de soleil Gucci à Metz, comparez le profil de la monture autant que sa forme de face.",
     ],
     models: [
       {
-        name: "GG1680S",
-        description: "Dans le coloris 004, les nuances de l’écaille se prolongent dans le brun des verres. Les coins relevés donnent à la monture sa forme en œil de chat.",
+        name: "Lunettes de soleil ovales (GG2215S)",
+        image: {
+          src: "/images/modeles/gucci-gg2215s.webp",
+          alt: "Lunettes de soleil Gucci GG2215S vues de face, monture ovale en acétate noir, mors sur les branches et verres gris",
+        },
+        description: "De face, l’acétate noir souligne l’ovale des verres gris et, de profil, on distingue le mors qui traverse chaque branche.",
       },
       {
-        name: "GG0748S",
-        description: "La version 001 associe une monture noire à des verres gris. Le cadre dessine un carré fermé autour de chaque verre, avec un contraste net sur le visage.",
+        name: "Lunettes de soleil à monture aviateur (GG1220S)",
+        image: {
+          src: "/images/modeles/gucci-gg1220s.webp",
+          alt: "Lunettes de soleil Gucci GG1220S vues de face, monture aviateur en métal doré et verres verts dégradés à motif Guccissima",
+        },
+        description: "Le motif Guccissima se répète sur les verres verts dégradés de cette monture aviateur en métal doré.",
       },
       {
         name: "GG1808S",
@@ -150,9 +158,8 @@ export const brandDetails: Record<string, BrandDetail> = {
     sources: [
       "https://www.kering.com/en/houses/fashion-and-leather-goods/gucci/",
       "https://www.keringeyewear.com/en/brands/gucci",
-      "https://www.smartbuyglasses.com/designer-sunglasses/Gucci/top-100",
-      "https://www.smartbuyglasses.com/designer-sunglasses/Gucci/Gucci-GG1680S-004-682213.html",
-      "https://www.smartbuyglasses.com/designer-sunglasses/Gucci/Gucci-GG0748S-001-524059.html",
+      "https://www.gucci.com/fr/fr/pr/women/accessories-for-women/eyewear-for-women/sunglasses-for-women/oval-frame-sunglasses-p-A000Q0J07401012",
+      "https://www.gucci.com/fr/fr/pr/men/accessories-for-men/eyewear-for-men/sunglasses-for-men/aviator-frame-sunglasses-p-706707I33318037",
       "https://www.sunglasshut.com/us/gucci/gc002368-889652528502",
       "https://www.visiondirect.com.au/designer-sunglasses/Gucci/Gucci-GG1808S-003-711403.html",
     ],
