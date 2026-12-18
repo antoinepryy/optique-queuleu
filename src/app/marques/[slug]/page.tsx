@@ -149,11 +149,12 @@ export default async function BrandPage({
         "@id": `${site}/marques/${brand.slug}#modeles`,
         name: `Modèles emblématiques de ${brand.name}`,
         itemListOrder: "https://schema.org/ItemListUnordered",
-        itemListElement: models.map(({ name, description }, index) => ({
+        itemListElement: models.map(({ name, description, image }, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name,
           description,
+          image: image ? `${site}${image.src}` : undefined,
         })),
       }
     : null;
@@ -197,7 +198,7 @@ export default async function BrandPage({
                   data-testid="brand-tagline"
                   className="mt-8 text-xl font-medium leading-snug text-foreground sm:text-2xl"
                 >
-                  {detail.tagline}
+                  {detail.tagline.replace(/ +([?!:])/g, "\u00a0$1")}
                 </Tagline>
               )}
 

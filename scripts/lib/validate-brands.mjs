@@ -25,11 +25,12 @@ export function validateBrandDetails({ brands, details, imageExists }) {
     if (!Array.isArray(detail.sources) || detail.sources.length === 0) {
       errors.push(`${detail.slug} : aucune source renseignée`);
     }
-    for (const image of detail.gallery ?? []) {
-      if (!imageExists(image.src)) {
-        errors.push(`${detail.slug} : image de galerie introuvable ${image.src}`);
+    const modelImages = (detail.models ?? []).map((model) => model.image).filter(Boolean);
+    for (const image of [...(detail.gallery ?? []), ...modelImages]) {
+      if (!image.src || !imageExists(image.src)) {
+        errors.push(`${detail.slug} : image introuvable ${image.src}`);
       }
-      if (!image.alt) {
+      if (!image.alt?.trim()) {
         errors.push(`${detail.slug} : alt manquant pour ${image.src}`);
       }
     }

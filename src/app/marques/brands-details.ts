@@ -18,6 +18,7 @@ export interface BrandGalleryImage {
 export interface BrandModel {
   name: string;
   description: string;
+  image?: { src: string; alt: string };
 }
 
 export interface BrandDetail {
@@ -52,14 +53,26 @@ export const brandDetails: Record<string, BrandDetail> = {
     models: [
       {
         name: "649 Original",
+        image: {
+          src: "/images/modeles/persol-649-original.webp",
+          alt: "Lunettes Persol 649 Original, coloris havane à verres verts",
+        },
         description: "En 1957, Persol crée cette solaire pour protéger les conducteurs de tramway de Turin de la poussière et de l’éblouissement. Marcello Mastroianni la porte dans Divorce à l’italienne.",
       },
       {
         name: "714",
+        image: {
+          src: "/images/modeles/persol-714.webp",
+          alt: "Lunettes Persol 714, coloris havane à verres verts",
+        },
         description: "Cette version pliable de la 649 apparaît dans les années 1960. Elle conserve la forme pilote et se replie au niveau du pont en trou de serrure.",
       },
       {
         name: "PO3019S",
+        image: {
+          src: "/images/modeles/persol-po3019s.webp",
+          alt: "Lunettes Persol PO3019S, coloris havane à verres verts",
+        },
         description: "Ses lignes carrées contrastent avec les courbes de la 649. Dans la version havane, l’acétate brun entoure des verres verts.",
       },
     ],
@@ -112,6 +125,10 @@ export const brandDetails: Record<string, BrandDetail> = {
       },
       {
         name: "GG1808S",
+        image: {
+          src: "/images/modeles/gucci-gg1808s.webp",
+          alt: "Lunettes Gucci GG1808S, coloris doré à verres gris",
+        },
         description: "Sur la version 003, les verres gris rectangulaires se passent de cerclage. Le métal doré se remarque surtout au niveau du pont et des branches.",
       },
     ],
@@ -155,14 +172,26 @@ export const brandDetails: Record<string, BrandDetail> = {
     models: [
       {
         name: "Lemtosh",
+        image: {
+          src: "/images/modeles/moscot-lemtosh.webp",
+          alt: "Lunettes Moscot Lemtosh, coloris noir",
+        },
         description: "Sa forme carrée s’arrondit aux angles. De chaque côté de la monture, un rivet en losange marque la naissance de la branche.",
       },
       {
         name: "Miltzen",
+        image: {
+          src: "/images/modeles/moscot-miltzen.webp",
+          alt: "Lunettes Moscot Miltzen, coloris noir à verres dégradés Denim Blue",
+        },
         description: "Ses verres sont ronds et ses rivets vont par deux. Ce modèle des années 1930 porte le surnom d’un oncle de la famille Moscot.",
       },
       {
         name: "Dahven",
+        image: {
+          src: "/images/modeles/moscot-dahven.webp",
+          alt: "Lunettes Moscot Dahven, coloris écaille",
+        },
         description: "L’acétate épais souligne le dessin carré de la monture. Sur les branches, on peut sentir sous le doigt les deux points en relief des rivets.",
       },
     ],
@@ -194,14 +223,26 @@ export const brandDetails: Record<string, BrandDetail> = {
     models: [
       {
         name: "Aviator Classic RB3025",
+        image: {
+          src: "/images/modeles/ray-ban-aviator-classic-rb3025.webp",
+          alt: "Lunettes Ray-Ban Aviator Classic RB3025, coloris doré à verres verts G-15",
+        },
         description: "Une fine monture métallique suit le contour des verres en goutte d’eau. Sur la version dorée, le double pont se détache au-dessus du nez.",
       },
       {
         name: "Original Wayfarer Classic RB2140",
+        image: {
+          src: "/images/modeles/ray-ban-original-wayfarer-classic-rb2140.webp",
+          alt: "Lunettes Ray-Ban Original Wayfarer Classic RB2140, coloris noir",
+        },
         description: "Sur la Wayfarer noire, l’acétate dessine un carré autour de chaque verre. Le contour reste bien marqué sous les yeux, là où celui de la Clubmaster s’affine.",
       },
       {
         name: "Clubmaster Classic RB3016",
+        image: {
+          src: "/images/modeles/ray-ban-clubmaster-classic-rb3016.webp",
+          alt: "Lunettes Ray-Ban Clubmaster Classic RB3016, coloris noir et doré",
+        },
         description: "Apparue en 1986, elle concentre le trait le plus épais au niveau des sourcils. Sur la version noire et dorée, le bas des verres paraît presque nu.",
       },
     ],
@@ -233,14 +274,26 @@ export const brandDetails: Record<string, BrandDetail> = {
     models: [
       {
         name: "Sutro",
+        image: {
+          src: "/images/modeles/oakley-sutro.webp",
+          alt: "Lunettes Oakley Sutro, coloris noir brillant à écran Prizm Sapphire",
+        },
         description: "Inspiré des déplacements à vélo en ville, son large écran enveloppe le visage. Les plaquettes adhèrent davantage au nez quand on transpire.",
       },
       {
         name: "Radar EV Path",
+        image: {
+          src: "/images/modeles/oakley-radar-ev-path.webp",
+          alt: "Lunettes Oakley Radar EV Path, coloris noir mat à écran Prizm Grey",
+        },
         description: "Son verre plus haut que celui de la Radar d’origine élargit la partie supérieure du champ de vision. Les branches sont munies de manchons en Unobtainium.",
       },
       {
         name: "Holbrook",
+        image: {
+          src: "/images/modeles/oakley-holbrook.webp",
+          alt: "Lunettes Oakley Holbrook, coloris gris fumé mat",
+        },
         description: "Cette monture carrée à deux verres rappelle les lunettes de soleil de ville. On la reconnaît à ses rivets métalliques sur la face et au logo sur les branches.",
       },
     ],

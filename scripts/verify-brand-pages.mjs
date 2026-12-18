@@ -37,6 +37,11 @@ const ficheDetaillee = (slug) => ({
     // le dernier bloc de la page soit visible avant de lire.
     await page.locator("[data-testid='brand-contact']").waitFor({ state: "visible" });
 
+    const headings = await page.locator('[data-testid="brand-tagline"], [data-testid="brand-contact"] h2').allTextContents();
+    for (const heading of headings) {
+      assert.doesNotMatch(heading, / [?!:]/, `ponctuation détachable : ${heading}`);
+    }
+
     const { models, seo } = brandDetails[slug];
     const section = page.locator("#modeles");
     if (models?.length) {
@@ -51,6 +56,25 @@ const ficheDetaillee = (slug) => ({
       const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
       const list = JSON.parse(raw)["@graph"].find((node) => node["@type"] === "ItemList");
       assert.deepEqual(list?.itemListElement.map((item) => item.name), names);
+      for (const [index, { name, image }] of models.entries()) {
+        const photo = section.locator("li").nth(index).locator("img");
+        const url = list.itemListElement[index].image;
+        assert.equal(await photo.count(), image ? 1 : 0, `photo inattendue ou absente : ${name}`);
+        if (!image) {
+          assert.equal(url, undefined);
+          continue;
+        }
+        assert.ok(image.alt?.trim(), `alt vide : ${name}`);
+        assert.equal(await photo.getAttribute("alt"), image.alt);
+        assert.equal(url, `https://www.optiquequeuleu.com${image.src}`);
+        await photo.scrollIntoViewIfNeeded();
+        const source = await photo.evaluate(async (img) => {
+          await img.decode();
+          const src = new URL(img.currentSrc);
+          return src.searchParams.get("url") ?? src.pathname;
+        });
+        assert.equal(source, image.src, `mauvaise photo : ${name}`);
+      }
 
       const paragraphs = await page.locator('[data-testid="brand-story"] p, #modeles li p').allTextContents();
       const words = paragraphs.join(" ").split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;

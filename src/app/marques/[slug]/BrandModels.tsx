@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { BrandModel } from "../brands-details";
 
@@ -7,13 +8,26 @@ export default function BrandModels({ models }: { models: BrandModel[] }) {
       <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
         Les modèles emblématiques de la marque
       </h2>
-      <ul className="mt-4 divide-y divide-gray-200 border-y border-gray-200">
-        {models.map((model) => (
-          <li key={model.name} className="grid gap-2 py-5 sm:grid-cols-3 sm:gap-6">
-            <h3 className="font-semibold text-foreground">{model.name}</h3>
-            <p className="leading-relaxed text-foreground/85 sm:col-span-2">
-              {model.description}
-            </p>
+      <ul className="mt-5 grid gap-4 md:grid-cols-3">
+        {models.map(({ name, description, image }) => (
+          <li key={name} className="overflow-hidden rounded-sm border border-gray-200 bg-white">
+            {image && (
+              <div className="relative aspect-2/1">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(min-width: 816px) 244px, (min-width: 768px) calc((100vw - 80px) / 3), (min-width: 640px) calc(100vw - 48px), calc(100vw - 40px)"
+                  className="object-contain"
+                />
+              </div>
+            )}
+            <div className="p-4">
+              <h3 className="font-semibold text-foreground">{name}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-foreground/85">
+                {description}
+              </p>
+            </div>
           </li>
         ))}
       </ul>

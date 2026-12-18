@@ -2,7 +2,7 @@
 
 Les cinq marques figurent déjà dans `src/app/marques/brands-data.ts`. Choix éditorial par notoriété et par type de recherche, sans classement chiffré des requêtes à Metz.
 
-Les sélections de meilleures ventes des fabricants ou des revendeurs identifiés ci-dessous évoluent selon le pays et la période. Elles servent à choisir des modèles emblématiques, sans ordre de vente ni extrapolation au magasin. Les coloris illustrent des variantes précises. Aucun prix, inventaire ni visuel de modèle n’est repris. Le lien de contact et la mention de disponibilité renvoient à la démarche d’essayage déjà présentée dans `BrandContactSection.tsx`.
+Les sélections de meilleures ventes des fabricants ou des revendeurs identifiés ci-dessous évoluent selon le pays et la période. Elles servent à choisir des modèles emblématiques, sans ordre de vente ni extrapolation au magasin. Les coloris illustrent des variantes précises. Aucun prix ni inventaire n’est repris. Le lien de contact et la mention de disponibilité renvoient à la démarche d’essayage déjà présentée dans `BrandContactSection.tsx`.
 
 ## Moscot (`/marques/moscot-eyewear`)
 
@@ -60,3 +60,41 @@ La maison italienne permet de couvrir les recherches de solaires de luxe par for
 - GG0748S 001 : forme carrée cerclée, monture noire et verres gris. <https://www.smartbuyglasses.com/designer-sunglasses/Gucci/Gucci-GG0748S-001-524059.html>
 - GG1808S : référence 889652528502, mention « Best seller » chez Sunglass Hut aux États-Unis. <https://www.sunglasshut.com/us/gucci/gc002368-889652528502>
 - GG1808S 003 : même référence chez Vision Direct, forme rectangulaire sans cerclage, métal doré et verres gris. <https://www.visiondirect.com.au/designer-sunglasses/Gucci/Gucci-GG1808S-003-711403.html>
+
+## Images des modèles
+
+Photos produits officielles des marques, utilisées au titre de revendeur agréé (accord d'Antoine du 18/12/2026).
+
+Les liens « fichier » pointent vers les originaux des fiches officielles, avant conversion en WebP (800 px, qualité 80). Oakley Malaisie héberge ses visuels sur son CDN Storyblok. Les photos sont servies localement depuis `public/images/modeles/`.
+
+### Moscot
+
+- Lemtosh, noir : [fiche](https://moscot.com/products/lemtosh?variant=18466974826558) · [fichier](https://moscot.com/cdn/shop/files/lemtosh-color-black-pos-1_8dbc9dd5-5d01-4cff-afa4-1f502a36c9c3.jpg?v=1727206899).
+- Miltzen, noir à verres dégradés Denim Blue : [fiche](https://moscot.com/products/miltzen-black-custom-made-tints?variant=31763422281790) · [fichier](https://moscot.com/cdn/shop/products/tint-miltzen-color-denim-blue-pos-1.jpg?v=1693324268).
+  Le visuel historique `public/images/produits/moscot-miltzen.webp` reste utilisé en tête de page. La monture correspond, mais le fichier d’origine n’a pas pu être retracé. La carte reprend la vue officielle actuelle du même modèle en Denim Blue.
+- Dahven, écaille : [fiche](https://moscot.com/products/dahven?variant=39699342884926) · [fichier](https://moscot.com/cdn/shop/products/dahven-color-tortoise-pos-1.jpg?v=1699902607).
+
+### Ray-Ban
+
+- Aviator Classic RB3025, doré à verres verts G-15 : [fiche](https://www.ray-ban.com/usa/sunglasses/RB3025aviator%20classic-arista%20gold/805289602057) · [fichier](https://images2.ray-ban.com//prod-onecp-record-files/pieyewear/6ad42b4b-f1af-45cc-a6c6-b35d00db1f85/0RB3025__L0205__STD__shad__qt.png).
+- Original Wayfarer Classic RB2140, noir : [fiche](https://www.ray-ban.com/usa/sunglasses/RB2140original%20wayfarer%20classic-black/805289126591) · [fichier](https://images2.ray-ban.com//prod-onecp-record-files/pieyewear/36cb74ca-5fcd-4f57-9cd8-b35d00c6bc94/0RB2140__901_58__STD__shad__qt.png).
+  La [sélection officielle Ray-Ban](https://www.ray-ban.com/usa/sunglasses/most-popular) associe cette vue à la fiche RB2140.
+- Clubmaster Classic RB3016, noir et doré : [fiche](https://www.ray-ban.com/usa/sunglasses/RB3016clubmaster%20classic-black%20on%20gold/805289304449) · [fichier](https://images2.ray-ban.com//prod-onecp-record-files/pieyewear/0db3121e-4066-4643-b758-b35d00d06419/0RB3016__W0365__STD__shad__qt.png).
+
+### Oakley
+
+- Sutro, noir brillant à écran Prizm Sapphire : [fiche](https://www.oakley.com/fr-fr/product/W0OO9406) · [fichier](https://assets2.oakley.com/prod-onecp-record-files/pieyewear/34ad4760-a813-4142-96af-b3610056ecd8/0OO9406__940690__P21__shad__qt.png).
+- Radar EV Path, noir mat à écran Prizm Grey : [fiche](https://my.oakley.com/en/product/eyewear/sunglasses/0OO9208?variant=888392701121) · [fichier](https://a.storyblok.com/f/286280641862541/1920x960/095cee8945/0oo9208__9208g6__p21__shad__qt.png).
+- Holbrook, gris fumé mat : [fiche](https://my.oakley.com/en/product/eyewear/sunglasses/0OO9102?variant=888392697134) · [fichier](https://a.storyblok.com/f/286280641862541/1920x960/fd31c9ccd9/0oo9102__9102ar__p21__shad__qt.png).
+
+### Persol
+
+- 649 Original, havane à verres verts : [fiche](https://www.persol.com/en-us/products/0po0649-24_31) · [fichier](https://www.persol.com/cdn/shop/files/0PO0649__24_31__P21__shad__qt_62ee7219e058ecaf2106dfa4b72349f154264d2ddab20c4366a62cfc712f494b.png?v=1792793303).
+- 714, havane à verres verts : [fiche](https://www.persol.com/en-us/products/0po0714-24_31) · [fichier](https://www.persol.com/cdn/shop/files/0PO0714__24_31__P21__shad__qt_85667b0b40cc4c77c34e2bac20157e52b5de241931dae7ca0e7daf256fe0bc87.png?v=1792850929).
+- PO3019S, havane à verres verts : [fiche](https://www.persol.com/en-us/products/0po3019s-24_31) · [fichier](https://www.persol.com/cdn/shop/files/0PO3019S__24_31__P21__shad__qt_e826009413a7e6f7f7d7a0d91bfec1c4c6d81e165942d7830e5e84291c7725a9.png?v=1792526840).
+
+### Gucci
+
+- GG1680S : texte seul, référence exacte non retrouvée sur gucci.com.
+- GG0748S : texte seul, référence exacte non retrouvée sur gucci.com.
+- GG1808S, doré à verres gris : [fiche](https://www.gucci.com/ie/en_gb/pr/men/accessories-for-men/eyewear-for-men/sunglasses-for-men/square-and-rectangle-sunglasses-for-men/rectangular-frame-sunglasses-p-819549I33308012) · [fichier](https://media.gucci.com/style/DarkGray_Center_0_0_1200x1200/1792398625/819549_I3330_8012_004_100_0000_Light-rectangular-frame-sunglasses.jpg).
