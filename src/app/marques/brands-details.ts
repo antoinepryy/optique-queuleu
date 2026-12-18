@@ -15,8 +15,15 @@ export interface BrandGalleryImage {
   caption?: string;
 }
 
+export interface BrandModel {
+  name: string;
+  description: string;
+}
+
 export interface BrandDetail {
   slug: string;
+  seo?: { title: string; description: string };
+  models?: BrandModel[];
   tagline: string;
   story: string[];
   savoirFaire?: string[];
@@ -33,20 +40,36 @@ export interface BrandDetail {
 export const brandDetails: Record<string, BrandDetail> = {
   persol: {
     slug: "persol",
-    tagline: "Depuis 1917, la lunette turinoise « pour le soleil ».",
+    seo: {
+      title: "Lunettes de soleil Persol à Metz",
+      description: "Persol 649, 714 pliable ou PO3019S : découvrez les détails de ces solaires italiennes et préparez votre essayage chez Optique Queuleu à Metz.",
+    },
+    tagline: "Les premières lunettes de pilote de Giuseppe Ratti",
     story: [
-      "L’histoire de Persol commence en 1917 à Turin, quand Giuseppe Ratti, photographe et opticien au sein de la maison Ratti, se met à fabriquer des lunettes de protection destinées aux aviateurs et aux pilotes de voitures de course. Le modèle Protector est rapidement adopté par l’armée italienne, puis par les civils.",
-      "Riche de vingt-et-un ans d’innovations, la maison devient Persol en 1938. Le nom est une contraction de « per il sole », pour le soleil. Avant même Steve McQueen, c’est Marcello Mastroianni qui popularise la marque dans La Dolce Vita de Federico Fellini, en 1960.",
+      "À Turin en 1917, Giuseppe Ratti fabrique des lunettes de protection pour les aviateurs et les pilotes automobiles. Sur ses premières Protector, un élastique maintient les verres ronds fumés en place. Le nom Persol viendra plus tard, de l’italien « per il sole », pour le soleil.",
+      "Si vous venez essayer des lunettes Persol à Metz, prenez le temps de les regarder de profil. Une flèche relie la face de la monture à la branche. Sur la 714, une autre articulation se cache entre les verres.",
     ],
-    savoirFaire: [
-      "Trois éléments distinguent une Persol : la flèche Supreme Arrow qui orne la charnière, la branche Meflecto à lamelles flexibles brevetée dans les années 1930, et les verres minéraux Crystal.",
-      "Les montures sont assemblées à la main dans les ateliers italiens de la marque, en acétate ou en métal.",
+    models: [
+      {
+        name: "649 Original",
+        description: "En 1957, Persol crée cette solaire pour protéger les conducteurs de tramway de Turin de la poussière et de l’éblouissement. Marcello Mastroianni la porte dans Divorce à l’italienne.",
+      },
+      {
+        name: "714",
+        description: "Cette version pliable de la 649 apparaît dans les années 1960. Elle conserve la forme pilote et se replie au niveau du pont en trou de serrure.",
+      },
+      {
+        name: "PO3019S",
+        description: "Ses lignes carrées contrastent avec les courbes de la 649. Dans la version havane, l’acétate brun entoure des verres verts.",
+      },
     ],
     signature: [
-      "Flèche Supreme Arrow sur la charnière",
-      "Branches Meflecto à lamelles flexibles",
-      "Verres minéraux Crystal",
-      "Modèle 649, dessiné en 1957 pour les conducteurs de tram turinois",
+      "Charnière en forme de flèche",
+      "Branches flexibles Meflecto",
+      "Verres minéraux sur certaines solaires",
+    ],
+    savoirFaire: [
+      "Breveté dans les années 1930, le système Meflecto permet aux branches de fléchir pour épouser les contours du visage.",
     ],
     specs: {
       founded: "1917",
@@ -56,29 +79,44 @@ export const brandDetails: Record<string, BrandDetail> = {
     website: "https://www.persol.com/",
     sources: [
       "https://www.otticavascellari.it/en/100-years-of-persol/",
-      "https://marques-de-luxe.fr/persol/",
-      "https://www.made-in-italy.com/italian-fashion/shopping/sunglasses-and-eyeglasses/attachment/marcello-mastroianni-in-la-dolce-vita/",
       "https://www.persol.com/fr-fr/blogs/editorials/heritage",
-      "https://www.monopticien.com/marques/persol",
-      "https://www.optique-sergent.com/lunettes-de-soleil/persol/",
+      "https://www.persol.com/en-us/collections/sunglasses-bestsellers-649-model",
+      "https://www.persol.com/en-us/products/0po0649-1025s3",
+      "https://www.persol.com/en-us/collections/sunglasses-bestsellers-714-model",
+      "https://www.persol.com/en-us/products/0po0714sm-96_56",
+      "https://www.persol.com/en-us/collections/sunglasses-icons",
+      "https://www.persol.com/en-us/products/0po3019s-24_31",
+      "https://www.sunglasshut.com/ca-en/persol/po3019s-713132394076",
     ],
     verified: false,
   },
   gucci: {
     slug: "gucci",
-    tagline: "Florence, 1921 : l’artisanat italien devenu langage du luxe.",
+    seo: {
+      title: "Lunettes de soleil Gucci à Metz",
+      description: "Œil de chat écaille, carré noir ou rectangle sans cerclage : comparez trois solaires Gucci avant votre visite chez Optique Queuleu à Metz.",
+    },
+    tagline: "Comment reconnaître une monture Gucci de profil ?",
     story: [
-      "Gucci naît à Florence en 1921, quand Guccio Gucci y ouvre sa première boutique. Sa passion pour l’artisanat italien pose les bases d’un style qui mêle les codes aristocratiques traditionnels à l’esprit de la dolce vita.",
-      "La maison s’impose d’abord par la maroquinerie : le mocassin Horsebit 1953, le sac Jackie 1961 et la ligne Bamboo 1947 deviennent des classiques immédiats. Gucci appartient aujourd’hui au groupe de luxe Kering, qui a nommé Demna directeur artistique de la maison en 2025.",
+      "En 1921, Guccio Gucci ouvre sa première boutique à Florence. La maison italienne se fait connaître par ses articles de maroquinerie. Sur ses lunettes, c’est souvent en tournant la tête qu’on aperçoit la signature de la maison.",
+      "Sur certaines solaires, les lettres du logo en métal se lisent à la verticale. Sur les lunettes de vue en œil de chat de la collection printemps-été 2026, le logo se détache en relief sur les deux branches. Pour choisir vos lunettes de soleil Gucci à Metz, comparez le profil de la monture autant que sa forme de face.",
+    ],
+    models: [
+      {
+        name: "GG1680S",
+        description: "Dans le coloris 004, les nuances de l’écaille se prolongent dans le brun des verres. Les coins relevés donnent à la monture sa forme en œil de chat.",
+      },
+      {
+        name: "GG0748S",
+        description: "La version 001 associe une monture noire à des verres gris. Le cadre dessine un carré fermé autour de chaque verre, avec un contraste net sur le visage.",
+      },
+      {
+        name: "GG1808S",
+        description: "Sur la version 003, les verres gris rectangulaires se passent de cerclage. Le métal doré se remarque surtout au niveau du pont et des branches.",
+      },
     ],
     savoirFaire: [
-      "Les lunettes Gucci sont dessinées, développées et distribuées par Kering Eyewear, société fondée en 2014 par Kering et une équipe de dirigeants menée par Roberto Vedovotto pour internaliser la lunetterie de ses maisons.",
-      "Les collections de lunettes relisent les codes de la maison en acétate épais : œil de chat large, rectangles étroits, et un logo métal posé à la verticale le long du profil de la branche.",
-    ],
-    signature: [
-      "Logo Gucci en métal sur le profil de la branche",
-      "Acétate épais sculpté en œil de chat large ou en rectangle étroit",
-      "Logo découpé en trois dimensions sur les branches des montures optiques",
+      "Gucci taille dans l’acétate épais des formes très différentes, de l’œil de chat large au rectangle étroit.",
     ],
     specs: {
       founded: "1921",
@@ -94,8 +132,130 @@ export const brandDetails: Record<string, BrandDetail> = {
     website: "https://www.gucci.com",
     sources: [
       "https://www.kering.com/en/houses/fashion-and-leather-goods/gucci/",
-      "https://www.kering.com/en/houses/kering-eyewear/",
       "https://www.keringeyewear.com/en/brands/gucci",
+      "https://www.smartbuyglasses.com/designer-sunglasses/Gucci/top-100",
+      "https://www.smartbuyglasses.com/designer-sunglasses/Gucci/Gucci-GG1680S-004-682213.html",
+      "https://www.smartbuyglasses.com/designer-sunglasses/Gucci/Gucci-GG0748S-001-524059.html",
+      "https://www.sunglasshut.com/us/gucci/gc002368-889652528502",
+      "https://www.visiondirect.com.au/designer-sunglasses/Gucci/Gucci-GG1808S-003-711403.html",
+    ],
+    verified: false,
+  },
+  "moscot-eyewear": {
+    slug: "moscot-eyewear",
+    seo: {
+      title: "Lunettes Moscot à Metz",
+      description: "Lemtosh, Miltzen ou Dahven ? Comparez les formes et les détails de trois montures Moscot avant un essayage chez Optique Queuleu à Metz.",
+    },
+    tagline: "Une charrette sur Orchard Street",
+    story: [
+      "Avant d’ouvrir sa boutique, Hyman Moscot vendait des lunettes dans les rues de New York. Il poussait sa charrette sur Orchard Street, dans le Lower East Side de Manhattan. En 1915, il s’est installé à quelques pas de là, au 94 Rivington Street.",
+      "Pour choisir vos lunettes Moscot à Metz, regardez d’abord le haut de la monture. Sur ces trois modèles en acétate italien, le pont dessine un petit trou de serrure au-dessus du nez. Ce qui change, c’est l’épaisseur du cadre et la façon dont il entoure les yeux.",
+    ],
+    models: [
+      {
+        name: "Lemtosh",
+        description: "Sa forme carrée s’arrondit aux angles. De chaque côté de la monture, un rivet en losange marque la naissance de la branche.",
+      },
+      {
+        name: "Miltzen",
+        description: "Ses verres sont ronds et ses rivets vont par deux. Ce modèle des années 1930 porte le surnom d’un oncle de la famille Moscot.",
+      },
+      {
+        name: "Dahven",
+        description: "L’acétate épais souligne le dessin carré de la monture. Sur les branches, on peut sentir sous le doigt les deux points en relief des rivets.",
+      },
+    ],
+    specs: {
+      founded: "1915",
+      origin: "New York, États-Unis",
+    },
+    website: "https://moscot.com/",
+    sources: [
+      "https://moscot.com/blogs/moscot-moments/108-years-at-moscot",
+      "https://moscot.com/collections/global-best-sellers",
+      "https://moscot.com/products/lemtosh",
+      "https://moscot.com/products/miltzen",
+      "https://moscot.com/products/dahven",
+    ],
+    verified: false,
+  },
+  "ray-ban": {
+    slug: "ray-ban",
+    seo: {
+      title: "Lunettes Ray-Ban à Metz",
+      description: "Aviator, Wayfarer ou Clubmaster ? Découvrez trois lunettes Ray-Ban et leurs différences de forme et de matière chez Optique Queuleu à Metz.",
+    },
+    tagline: "Du métal de l’Aviator à l’acétate de la Wayfarer",
+    story: [
+      "En 1937, Ray-Ban dessine l’Aviator pour les pilotes américains. En 1952, la première Wayfarer change la silhouette des lunettes de soleil de la marque. À la finesse du métal succède un large contour en acétate qui souligne le regard.",
+      "Ces deux familles de lunettes existent aussi en version optique, tout comme la Clubmaster. Lors d’un essayage chez Optique Queuleu à Metz, observez dans le miroir où passe le bord supérieur de chaque monture par rapport à vos sourcils.",
+    ],
+    models: [
+      {
+        name: "Aviator Classic RB3025",
+        description: "Une fine monture métallique suit le contour des verres en goutte d’eau. Sur la version dorée, le double pont se détache au-dessus du nez.",
+      },
+      {
+        name: "Original Wayfarer Classic RB2140",
+        description: "Sur la Wayfarer noire, l’acétate dessine un carré autour de chaque verre. Le contour reste bien marqué sous les yeux, là où celui de la Clubmaster s’affine.",
+      },
+      {
+        name: "Clubmaster Classic RB3016",
+        description: "Apparue en 1986, elle concentre le trait le plus épais au niveau des sourcils. Sur la version noire et dorée, le bas des verres paraît presque nu.",
+      },
+    ],
+    specs: {
+      founded: "1937",
+      origin: "États-Unis",
+    },
+    website: "https://www.ray-ban.com/",
+    sources: [
+      "https://www.ray-ban.com/usa/ray-ban-glasses-history",
+      "https://www.ray-ban.com/usa/sunglasses/most-popular",
+      "https://www.ray-ban.com/usa/sunglasses/RB3025aviator%20classic-arista%20gold/805289602057",
+      "https://www.ray-ban.com/usa/sunglasses/RB2140original%20wayfarer%20classic-black/805289126591",
+      "https://www.ray-ban.com/usa/sunglasses/RB3016clubmaster%20classic-black%20on%20gold/805289304449",
+    ],
+    verified: false,
+  },
+  oakley: {
+    slug: "oakley",
+    seo: {
+      title: "Lunettes Oakley à Metz pour le sport",
+      description: "Sutro, Radar EV Path et Holbrook : comparez le champ de vision, les formes et les appuis de ces lunettes Oakley chez Optique Queuleu à Metz.",
+    },
+    tagline: "Des poignées de moto aux lunettes de sport",
+    story: [
+      "Le premier produit d’Oakley tenait dans la main. En 1975, Jim Jannard lance la marque dans un garage en Californie. Pour ses poignées de moto, il utilise un caoutchouc baptisé Unobtainium. On retrouve aujourd’hui cette matière au contact du nez sur les lunettes Sutro et Radar EV Path.",
+      "Vous cherchez des lunettes Oakley à Metz pour faire du vélo ? À l’essayage, penchez le buste en avant comme sur votre guidon, puis relevez les yeux. Repérez le bord supérieur de la monture dans cette position.",
+    ],
+    models: [
+      {
+        name: "Sutro",
+        description: "Inspiré des déplacements à vélo en ville, son large écran enveloppe le visage. Les plaquettes adhèrent davantage au nez quand on transpire.",
+      },
+      {
+        name: "Radar EV Path",
+        description: "Son verre plus haut que celui de la Radar d’origine élargit la partie supérieure du champ de vision. Les branches sont munies de manchons en Unobtainium.",
+      },
+      {
+        name: "Holbrook",
+        description: "Cette monture carrée à deux verres rappelle les lunettes de soleil de ville. On la reconnaît à ses rivets métalliques sur la face et au logo sur les branches.",
+      },
+    ],
+    specs: {
+      founded: "1975",
+      origin: "Californie, États-Unis",
+    },
+    website: "https://www.oakley.com/",
+    sources: [
+      "https://www.essilorluxottica.com/en/newsroom/stories/oakley-celebrates-its-anniversary",
+      "https://www.oakley.com/en-us/lp/heritage",
+      "https://www.oakley.com/en-us/category/sunglasses/best-sellers",
+      "https://www.oakley.com/fr-fr/product/W0OO9406",
+      "https://www.oakley.com/fr-fr/product/W0OO9208",
+      "https://www.oakley.com/fr-fr/product/W0OO9102",
     ],
     verified: false,
   },

@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 import { brands } from "../src/app/marques/brands-data";
@@ -35,6 +36,29 @@ const ficheDetaillee = (slug) => ({
     // balayage anti-placeholder ne voit qu'une fraction du contenu. On attend donc que
     // le dernier bloc de la page soit visible avant de lire.
     await page.locator("[data-testid='brand-contact']").waitFor({ state: "visible" });
+
+    const { models, seo } = brandDetails[slug];
+    const section = page.locator("#modeles");
+    if (models?.length) {
+      assert.equal(await page.locator("h1").count(), 1);
+      assert.ok((await page.title()).includes(seo.title), "titre SEO incorrect");
+      const description = page.locator('meta[name="description"]');
+      assert.equal(await description.getAttribute("content"), seo.description);
+      assert.equal(await section.locator("h2").count(), 1);
+      assert.ok(models.length >= 3 && models.length <= 5);
+      const names = models.map((model) => model.name);
+      assert.deepEqual(await section.locator("li h3").allTextContents(), names);
+      const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
+      const list = JSON.parse(raw)["@graph"].find((node) => node["@type"] === "ItemList");
+      assert.deepEqual(list?.itemListElement.map((item) => item.name), names);
+
+      const paragraphs = await page.locator('[data-testid="brand-story"] p, #modeles li p').allTextContents();
+      const words = paragraphs.join(" ").split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+      if (words < 150 || words > 250) throw new Error(`${words} mots hors fourchette`);
+      console.log(`     ${slug} : ${words} mots de présentation et de descriptions de modèles`);
+    } else if (await section.count()) {
+      throw new Error("section modèles sans données");
+    }
 
     // innerText et non textContent : ce dernier remonte aussi le contenu des balises
     // <script>, où la charge utile RSC de Next contient légitimement "undefined".
