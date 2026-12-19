@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateBrandDetails, validateBrandUnivers } from "./validate-brands.mjs";
+import { validateBrandDetails, validateBrandUnivers, validateCatalogue } from "./validate-brands.mjs";
 
 const brands = [
   { slug: "persol", image: "/images/marques/persol.webp", heroImage: null },
@@ -30,16 +30,16 @@ test("signale une clé qui ne correspond pas au slug", () => {
   const errors = validateBrandDetails({ brands, details, imageExists: ok });
   assert.equal(errors.length, 2);
   assert.match(errors[0], /clé/);
-  assert.match(errors[1], /absent de brands-data/);
+  assert.match(errors[1], /absent de catalogue/);
 });
 
-test("signale un slug inconnu de brands-data", () => {
+test("signale un slug inconnu du catalogue", () => {
   const details = {
     inconnue: { slug: "inconnue", tagline: "x", story: ["x"], specs: {}, sources: ["https://a.fr"], verified: false },
   };
   const errors = validateBrandDetails({ brands, details, imageExists: ok });
   assert.equal(errors.length, 1);
-  assert.match(errors[0], /absent de brands-data/);
+  assert.match(errors[0], /absent de catalogue/);
 });
 
 test("signale une story vide et des sources vides", () => {
@@ -100,7 +100,7 @@ test("accepte un modèle sans photo mais vérifie le fichier et le texte alterna
   assert.match(errors[1], /alt manquant.*absent.webp/);
 });
 
-test("signale une image de brands-data introuvable", () => {
+test("signale une image du catalogue introuvable", () => {
   const brandsKo = [{ slug: "gucci", image: "/images/marques/absent.webp", heroImage: null }];
   const errors = validateBrandDetails({ brands: brandsKo, details: {}, imageExists: ok });
   assert.equal(errors.length, 1);
@@ -135,4 +135,50 @@ test("univers : signale une valeur inconnue", () => {
   const errors = validateBrandUnivers(catalogue, univers);
   assert.equal(errors.length, 1);
   assert.match(errors[0], /^komono : univers inconnu "luxe"/);
+});
+
+const marque = (slug, extra = {}) => ({
+  slug,
+  name: slug,
+  country: "France",
+  categories: ["createur"],
+  heroImage: `/images/${slug}.webp`,
+  ...extra,
+});
+const catalogue = (extra = {}) => ({
+  tendances: ["b", "a"],
+  accueil: ["a", "b", "c", "d"],
+  marques: ["a", "b", "c", "d"].map((s) => marque(s)),
+  ...extra,
+});
+const categories = ["createur", "luxe"];
+
+test("accepte un catalogue complet", () => {
+  assert.deepEqual(validateCatalogue(catalogue(), categories), []);
+});
+
+test("signale un slug en double ou mal formé", () => {
+  const marques = [...catalogue().marques, marque("a"), marque("Pas Bon")];
+  const errors = validateCatalogue(catalogue({ marques }), categories);
+  assert.equal(errors.length, 2);
+  assert.match(errors[0], /double/);
+  assert.match(errors[1], /slug invalide/);
+});
+
+test("signale une sélection inconnue, en double ou vide", () => {
+  assert.match(validateCatalogue(catalogue({ tendances: ["zz"] }), categories)[0], /inconnue/);
+  assert.match(validateCatalogue(catalogue({ tendances: ["a", "a"] }), categories)[0], /double/);
+  assert.match(validateCatalogue(catalogue({ tendances: [] }), categories)[0], /vide/);
+});
+
+test("exige quatre maisons avec photo sur l'accueil", () => {
+  assert.match(validateCatalogue(catalogue({ accueil: ["a"] }), categories)[0], /4 marques/);
+  const marques = catalogue().marques.map((m) => (m.slug === "c" ? { ...m, heroImage: undefined } : m));
+  assert.match(validateCatalogue(catalogue({ marques }), categories)[0], /c : photo/);
+});
+
+test("refuse une catégorie inconnue et un chevron dans un texte", () => {
+  const avec = (extra) => catalogue({ marques: [marque("z", extra), ...catalogue().marques] });
+  assert.match(validateCatalogue(avec({ categories: ["tendance"] }), categories)[0], /catégorie/);
+  assert.match(validateCatalogue(avec({ description: "a</script>" }), categories)[0], /</);
 });

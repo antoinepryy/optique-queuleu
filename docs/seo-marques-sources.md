@@ -1,6 +1,6 @@
 # Sources des cinq fiches de lunettes à Metz
 
-Les cinq marques figurent déjà dans `src/app/marques/brands-data.ts`. Choix éditorial par notoriété et par type de recherche, sans classement chiffré des requêtes à Metz.
+Les cinq marques figurent déjà dans `src/app/marques/catalogue.json`. Choix éditorial par notoriété et par type de recherche, sans classement chiffré des requêtes à Metz.
 
 Les sélections de meilleures ventes des fabricants ou des revendeurs identifiés ci-dessous évoluent selon le pays et la période. Elles servent à choisir des modèles emblématiques, sans ordre de vente ni extrapolation au magasin. Les coloris illustrent des variantes précises. Aucun prix ni inventaire n’est repris. Le lien de contact et la mention de disponibilité renvoient à la démarche d’essayage déjà présentée dans `BrandContactSection.tsx`.
 

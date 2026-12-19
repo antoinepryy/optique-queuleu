@@ -1,12 +1,17 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { brands, universList } from "../src/app/marques/brands-data";
+import catalogue from "../src/app/marques/catalogue.json";
+import { brands, categoryLabels, universList } from "../src/app/marques/brands-data";
 import { brandDetails } from "../src/app/marques/brands-details";
-import { validateBrandDetails, validateBrandUnivers } from "./lib/validate-brands.mjs";
+import { validateBrandDetails, validateBrandUnivers, validateCatalogue } from "./lib/validate-brands.mjs";
 
 const imageExists = (src: string) => existsSync(join(process.cwd(), "public", src));
 
+// « tendance » vient de la liste `tendances`, jamais d'une saisie.
+const categories = Object.keys(categoryLabels).filter((c) => c !== "tendance");
+
 const errors: string[] = [
+  ...validateCatalogue(catalogue, categories),
   ...validateBrandDetails({ brands, details: brandDetails, imageExists }),
   ...validateBrandUnivers(
     brands,

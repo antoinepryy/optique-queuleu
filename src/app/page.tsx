@@ -7,7 +7,7 @@ import ItineraryButton from "@/components/ItineraryButton";
 import { INSTAGRAM_URL, FACEBOOK_URL } from "@/lib/social";
 import { DOCTOLIB_URL } from "@/components/BookingCta";
 import { VISUCORE_PHOTO } from "@/lib/visuals";
-import { brands, type Brand } from "@/app/marques/brands-data";
+import { accueil } from "@/app/marques/brands-data";
 
 // Textes rédigés par nous (à valider par Romain) : title, description,
 // openGraph et twitter, construits sur la promesse du plan 2026-2027.
@@ -57,17 +57,11 @@ export const metadata: Metadata = {
   },
 };
 
-// Bloc 2 : quelques maisons citées dans le plan 2026-2027, lues depuis le
-// catalogue (brands-data.ts) pour garder le logo et le lien de la fiche à jour.
-const maisonsSlugs = [
-  "veronika-wildgruber",
-  "orgreen",
-  "clement-lunetier",
-  "la-brique-et-la-violette",
-];
-const maisons = maisonsSlugs
-  .map((slug) => brands.find((b) => b.slug === slug))
-  .filter((b): b is Brand & { image: string } => Boolean(b?.image));
+// Bloc 2 : les maisons et leur ordre viennent de catalogue.json (`accueil`).
+const maisons = accueil.flatMap((brand) => {
+  const photo = brand.homeImage ?? brand.heroImage;
+  return photo ? [{ ...brand, photo }] : [];
+});
 
 const bilanBenefices = [
   "Analyse précise",
@@ -279,7 +273,7 @@ export default function Home() {
                 <Link href={`/marques/${maison.slug}`} className="group block">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-muted lg:aspect-auto lg:h-[25rem]">
                     <Image
-                      src={maison.image}
+                      src={maison.photo}
                       alt={`Lunettes ${maison.name}, disponibles chez Optique Queuleu à Metz`}
                       fill
                       sizes="(min-width: 1024px) 40vw, 50vw"

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import RdvBand from "@/components/RdvBand";
 import { notFound } from "next/navigation";
-import { brands, categoryLabels } from "../brands-data";
+import { brands, categoryLabels, getUnivers } from "../brands-data";
 import { getBrandDetail } from "../brands-details";
 import BrandContactSection from "./BrandContactSection";
 import BrandGallery from "./BrandGallery";
@@ -82,11 +82,14 @@ export default async function BrandPage({
   const detail = getBrandDetail(brand.slug);
   const Tagline = detail?.models?.length ? "h2" : "p";
 
+  // Sans catégorie en commun possible, on se rabat sur l'univers.
   const relatedBrands = brands
     .filter(
       (b) =>
         b.slug !== brand.slug &&
-        b.categories.some((c) => brand.categories.includes(c))
+        (brand.categories.length > 0
+          ? b.categories.some((c) => brand.categories.includes(c))
+          : b.univers === brand.univers)
     )
     .slice(0, 6);
 
@@ -179,7 +182,8 @@ export default async function BrandPage({
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">
               <p className="text-muted-foreground">
-                {brand.categories.map((cat) => categoryLabels[cat]).join(", ")}
+                {brand.categories.map((cat) => categoryLabels[cat]).join(", ") ||
+                  getUnivers(brand.univers).label}
               </p>
 
               {detail?.tagline && (

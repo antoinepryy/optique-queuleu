@@ -12,7 +12,7 @@ const HERO_IMAGE = "/images/marques/tete-a-lunettes.webp";
 const HERO_ALT = "Enfants portant des lunettes Tête à Lunettes";
 
 // Pas d'univers enfant parmi les 5 du plan : les marques viennent de la
-// catégorie « enfant » de brands-data.ts. Retirer cette catégorie d'une marque
+// catégorie « enfant » de catalogue.json. Retirer cette catégorie d'une marque
 // la fait disparaître ici.
 const kidsBrands = brands.filter((b) => b.categories.includes("enfant"));
 
