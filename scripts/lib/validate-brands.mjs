@@ -14,7 +14,7 @@ export function validateBrandDetails({ brands, details, imageExists }) {
       errors.push(`${key} : la clé ne correspond pas à detail.slug ("${detail.slug}")`);
     }
     if (!knownSlugs.has(detail.slug)) {
-      errors.push(`${detail.slug} : slug absent de brands-data.ts`);
+      errors.push(`${detail.slug} : slug absent de catalogue.json`);
     }
     if (!Array.isArray(detail.story) || detail.story.length === 0) {
       errors.push(`${detail.slug} : story vide`);
@@ -37,7 +37,7 @@ export function validateBrandDetails({ brands, details, imageExists }) {
   }
 
   for (const brand of brands) {
-    for (const src of [brand.image, brand.heroImage]) {
+    for (const src of [brand.image, brand.heroImage, brand.homeImage]) {
       if (src && !imageExists(src)) {
         errors.push(`${brand.slug} : image introuvable ${src}`);
       }
@@ -63,5 +63,58 @@ export function validateBrandUnivers(brands, allowedUnivers) {
       errors.push(`${brand.slug} : univers inconnu "${brand.univers}" (attendu : ${[...allowed].join(", ")})`);
     }
   }
+  return errors;
+}
+
+/**
+ * Contrôle catalogue.json, que l'assistant de Romain modifie sans relecture : un
+ * contenu incohérent doit faire échouer le build plutôt qu'arriver en ligne.
+ * @param {{tendances: string[], accueil: string[], marques: Array<object>}} catalogue
+ * @param {readonly string[]} allowedCategories catégories saisissables
+ * @returns {string[]} liste d'erreurs lisibles, vide si tout est valide
+ */
+export function validateCatalogue({ tendances, accueil, marques }, allowedCategories) {
+  const errors = [];
+  const bySlug = new Map();
+
+  for (const brand of marques) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(brand.slug ?? "")) {
+      errors.push(`${brand.slug} : slug invalide`);
+    } else if (bySlug.has(brand.slug)) {
+      errors.push(`${brand.slug} : slug en double`);
+    }
+    bySlug.set(brand.slug, brand);
+    if (!brand.name?.trim() || !brand.country?.trim()) {
+      errors.push(`${brand.slug} : nom ou pays absent`);
+    }
+    for (const category of brand.categories ?? []) {
+      if (!allowedCategories.includes(category)) {
+        errors.push(`${brand.slug} : catégorie non autorisée "${category}"`);
+      }
+    }
+    // Ces textes finissent dans des balises <script> JSON-LD : pas de chevron.
+    if (/[<>]/.test(JSON.stringify(brand))) {
+      errors.push(`${brand.slug} : caractère < ou > interdit`);
+    }
+  }
+
+  for (const [nom, slugs] of Object.entries({ tendances, accueil })) {
+    if (slugs.length === 0) errors.push(`${nom} : sélection vide`);
+    if (new Set(slugs).size !== slugs.length) errors.push(`${nom} : marque en double`);
+    for (const slug of slugs) {
+      if (!bySlug.has(slug)) errors.push(`${nom} : marque inconnue "${slug}"`);
+    }
+  }
+
+  if (accueil.length !== 4) {
+    errors.push(`accueil : 4 marques attendues, ${accueil.length} trouvée(s)`);
+  }
+  for (const slug of accueil) {
+    const brand = bySlug.get(slug);
+    if (brand && !brand.homeImage && !brand.heroImage) {
+      errors.push(`accueil : ${slug} : photo absente`);
+    }
+  }
+
   return errors;
 }

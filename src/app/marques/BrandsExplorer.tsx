@@ -6,6 +6,7 @@ import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import {
   brands,
   categoryLabels,
+  tendances,
   type BrandCategory,
 } from "./brands-data";
 import UniversBrandCard from "./UniversBrandCard";
@@ -48,7 +49,10 @@ export default function BrandsExplorer({
           b.country.toLowerCase().includes(q)
       );
     }
-    if (activeCategory === "francais") {
+    if (activeCategory === "tendance") {
+      // L'ordre de la sélection, pas celui du catalogue.
+      result = tendances.filter((b) => result.includes(b));
+    } else if (activeCategory === "francais") {
       result = result.filter((b) => b.french);
     } else if (activeCategory !== "all") {
       result = result.filter((b) => b.categories.includes(activeCategory));

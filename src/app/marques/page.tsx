@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 import RdvBand from "@/components/RdvBand";
 import SectionTitle from "@/components/SectionTitle";
 import BrandsExplorer, { BrandsExplorerFromUrl } from "./BrandsExplorer";
-import { brands, universList } from "./brands-data";
+import { brands, tendances, universList } from "./brands-data";
 import UniversBrandCard from "./UniversBrandCard";
 import { getBrandDetail } from "./brands-details";
 
@@ -46,17 +46,15 @@ export const metadata: Metadata = {
   },
 };
 
-const featuredBrands = brands.filter((b) => b.featured);
-
 export default function MarquesPage() {
-  // JSON-LD structured data for featured brands
+  // JSON-LD structured data for trending brands
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": "Marques de lunettes Optique Queuleu",
     "description": "Sélection de marques de lunettes de créateurs disponibles chez Optique Queuleu à Metz",
-    "numberOfItems": featuredBrands.length,
-    "itemListElement": featuredBrands.map((brand, index) => ({
+    "numberOfItems": tendances.length,
+    "itemListElement": tendances.map((brand, index) => ({
       "@type": "ListItem",
       "position": index + 1,
       "item": {
@@ -88,6 +86,11 @@ export default function MarquesPage() {
       {/* Sommaire des univers */}
       <nav aria-label="Univers de nos collections" className="border-b border-line">
         <ul className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-2 px-6 py-5 lg:px-8">
+          <li>
+            <a href="#tendances" className="font-medium text-ink underline-offset-8 hover:underline">
+              Tendances
+            </a>
+          </li>
           {universSections.map(({ univers }) => (
             <li key={univers.id}>
               <a href={`#${univers.id}`} className="font-medium text-ink underline-offset-8 hover:underline">
@@ -98,7 +101,21 @@ export default function MarquesPage() {
         </ul>
       </nav>
 
-      {/* Les 5 univers du plan : marques tirées de brands-data.ts */}
+      {/* Sélection et ordre choisis par Romain (catalogue.json, `tendances`) */}
+      <section id="tendances" aria-labelledby="tendances-titre" className="scroll-mt-16 border-b border-line">
+        <div className="mx-auto max-w-7xl px-6 py-14 sm:py-20 lg:px-8">
+          <SectionTitle id="tendances-titre">Tendances du moment</SectionTitle>
+          <ul className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:gap-x-6 lg:gap-y-10">
+            {tendances.map((brand) => (
+              <li key={brand.slug}>
+                <UniversBrandCard brand={brand} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Les 5 univers du plan : marques tirées de catalogue.json */}
       {universSections.map(({ univers, brands: universBrands }, index) => (
         <section
           key={univers.id}

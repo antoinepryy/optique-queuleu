@@ -16,7 +16,7 @@ const HERO_ALT = "Cycliste portant des lunettes de sport Bollé";
 const univers = getUnivers("sport-performance");
 
 // Les marques viennent des données : changer l'univers d'une marque dans
-// brands-data.ts la fait apparaître ou disparaître ici.
+// catalogue.json la fait apparaître ou disparaître ici.
 const sportBrands = brands.filter((b) => b.univers === "sport-performance");
 
 // Texte rédigé par nous (à valider par Romain) : description, openGraph et
